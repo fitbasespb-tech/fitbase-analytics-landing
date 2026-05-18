@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitbase Analytics — презентация по дашбордам</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #3FABFF;
+  --blue-dk: #3C67D6;
+  --blue-10: #ECF1FF;
+  --blue-20: #CAD9FF;
+  --ink: #333333;
+  --grey: #757885;
+  --grey-light: #9898A5;
+  --canvas: #F3F5F8;
+  --border: #E4E6EB;
+  --green: #4EB410;
+  --green-10: #EDF7E7;
+  --orange: #F19819;
+  --orange-10: #FEF4E7;
+  --red: #ED3D3D;
+  --red-10: #FDECEC;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  height: 100%;
+  overflow: hidden;
+}
+
+.deck {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 5vw;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  transform: translateX(40px);
+}
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+h1 { font-size: clamp(40px, 5vw, 84px); font-weight: 700; line-height: 1.04; letter-spacing: -0.025em; }
+h2 { font-size: clamp(32px, 3.5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
+h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
+.lede { font-size: clamp(16px, 1.2vw, 21px); line-height: 1.55; color: var(--grey); }
+.caveat { font-family: 'Caveat', cursive; font-weight: 700; }
+
+.accent { color: var(--blue); }
+.accent-red { color: var(--red); }
+.accent-green { color: var(--green); }
+
+/* ============ COVER ============ */
+.slide-cover {
+  background: linear-gradient(135deg, #fff, var(--blue-10) 60%, var(--blue-20));
+  text-align: center;
+  flex-direction: column;
+}
+.slide-cover .logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--blue-dk);
+  letter-spacing: -0.02em;
+  margin-bottom: 60px;
+}
+.slide-cover .logo span { color: var(--blue); }
+.slide-cover h1 { max-width: 1100px; margin: 0 auto 32px; }
+.slide-cover .lede { max-width: 720px; margin: 0 auto 48px; font-size: clamp(18px, 1.5vw, 24px); }
+.slide-cover .meta {
+  font-size: 14px;
+  color: var(--grey-light);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ============ MODULE SLIDE ============ */
+.slide-module {
+  background: #fff;
+}
+.module-inner {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 48px;
+  width: 100%;
+  max-width: 1700px;
+  height: 100%;
+  align-items: center;
+}
+.module-screen {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 60px -20px rgba(60,103,214,0.18);
+  overflow: hidden;
+  position: relative;
+}
+.module-screen img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.module-text { display: flex; flex-direction: column; gap: 24px; }
+.module-text h2 .accent { color: var(--blue); }
+.module-text .lede { font-size: clamp(15px, 1.1vw, 18px); }
+
+.module-shock {
+  background: var(--canvas);
+  border-radius: 16px;
+  padding: 24px;
+  border-left: 4px solid var(--blue);
+}
+.module-shock.red { border-left-color: var(--red); background: var(--red-10); }
+.module-shock.orange { border-left-color: var(--orange); background: var(--orange-10); }
+.module-shock.green { border-left-color: var(--green); background: var(--green-10); }
+.module-shock-num {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(40px, 4vw, 64px);
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.module-shock.red .module-shock-num { color: var(--red); }
+.module-shock.orange .module-shock-num { color: var(--orange); }
+.module-shock.green .module-shock-num { color: var(--green); }
+.module-shock-label { font-size: 14px; font-weight: 600; color: var(--ink); }
+
+.module-benefits {
+  list-style: none;
+  padding: 0;
+}
+.module-benefits li {
+  padding: 10px 0;
+  font-size: clamp(14px, 1.05vw, 17px);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.module-benefits li::before {
+  content: '→';
+  color: var(--blue);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.module-target {
+  font-size: 13px;
+  color: var(--grey);
+  padding: 12px 16px;
+  background: var(--blue-10);
+  border-radius: 10px;
+  display: inline-block;
+}
+.module-target strong { color: var(--blue-dk); }
+
+/* Two-screen variant (e.g. funnel + heatmap) */
+.module-screen-stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* ============ SUMMARY SLIDE ============ */
+.slide-summary {
+  background: linear-gradient(180deg, #fff, var(--canvas));
+  flex-direction: column;
+  text-align: center;
+}
+.slide-summary h2 { margin-bottom: 48px; max-width: 1000px; }
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1400px;
+  width: 100%;
+}
+.summary-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 32px 24px;
+  text-align: left;
+}
+.summary-card .job-num {
+  font-family: 'Caveat', cursive;
+  font-size: 48px;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.summary-card h3 { margin-bottom: 8px; font-size: 18px; }
+.summary-card .module { font-size: 13px; color: var(--blue-dk); font-weight: 600; margin-bottom: 12px; }
+.summary-card p { font-size: 13px; color: var(--grey); line-height: 1.5; }
+
+/* ============ PRICING ============ */
+.slide-pricing {
+  background: #fff;
+  flex-direction: column;
+  text-align: center;
+}
+.slide-pricing h2 { margin-bottom: 16px; }
+.slide-pricing .lede { max-width: 720px; margin: 0 auto 48px; }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  max-width: 900px;
+  width: 100%;
+}
+.pricing-card {
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: left;
+}
+.pricing-card.featured {
+  border-color: var(--blue);
+  background: var(--blue-10);
+  position: relative;
+}
+.pricing-card.featured::before {
+  content: 'В тарифе PRO — бесплатно';
+  position: absolute;
+  top: -12px; left: 24px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pricing-card h3 { margin-bottom: 8px; }
+.pricing-card .price-desc { font-size: 14px; color: var(--grey); margin-bottom: 24px; }
+.pricing-card .price {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--blue-dk);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.pricing-card .price small { font-size: 14px; color: var(--grey); font-weight: 400; }
+.pricing-card .price-add { font-size: 13px; color: var(--grey); margin-bottom: 20px; }
+.pricing-card ul { list-style: none; padding: 0; }
+.pricing-card li {
+  padding: 6px 0;
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+}
+.pricing-card li::before {
+  content: '✓';
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* ============ CTA ============ */
+.slide-cta {
+  background: var(--ink);
+  color: #fff;
+  flex-direction: column;
+  text-align: center;
+}
+.slide-cta::before {
+  content: '';
+  position: absolute;
+  top: 10%; right: -20%;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(63,171,255,0.5), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.slide-cta h2 { color: #fff; margin: 16px 0 24px; max-width: 1000px; position: relative; z-index: 2; }
+.slide-cta h2 .accent { color: var(--blue); }
+.slide-cta .lede { color: rgba(255,255,255,0.7); max-width: 720px; margin: 0 auto 40px; position: relative; z-index: 2; }
+.slide-cta .eyebrow { color: var(--blue); }
+.slide-cta .eyebrow::before { background: var(--blue); }
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--blue);
+  color: #fff;
+  padding: 22px 40px;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(63,171,255,0.4);
+  position: relative;
+  z-index: 2;
+  margin-bottom: 20px;
+}
+.cta-perks {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+.cta-perks span {
+  background: rgba(255,255,255,0.1);
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+}
+
+/* ============ NAV ============ */
+.deck-nav {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  padding: 10px 18px;
+  border-radius: 100px;
+  box-shadow: 0 4px 20px rgba(51,51,51,0.12);
+  z-index: 100;
+  border: 1px solid var(--border);
+}
+.nav-btn {
+  background: var(--canvas);
+  border: none;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+.nav-btn:hover { background: var(--blue); color: #fff; }
+.nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.nav-counter {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--grey);
+  min-width: 50px;
+  text-align: center;
+}
+.nav-counter strong { color: var(--ink); }
+
+.deck-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--blue);
+  z-index: 99;
+  transition: width 0.35s ease;
+}
+
+.deck-hint {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--grey-light);
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.deck.show-hint .deck-hint { opacity: 1; }
+
+@media (max-width: 1100px) {
+  .module-inner { grid-template-columns: 1fr; gap: 24px; }
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="deck-progress" id="progress"></div>
+
+<div class="deck" id="deck">
+
+  <!-- ============ SLIDE 1: COVER ============ -->
+  <section class="slide slide-cover active">
+    <div>
+      <div class="logo">FIT<span>BASE</span> Analytics</div>
+      <h1>9 дашбордов, которые показывают<br><span class="accent">сколько вы теряете</span> в фитнес-клубе</h1>
+      <p class="lede">Не отчёты в Excel. Аналитические модули с готовыми инсайтами прямо в Fitbase: видите скрытый долг, ушедших клиентов, убыточные тренировки и где зависают лиды — за минуты, не часы.</p>
+      <p class="meta">Аналитика на базе bi.fitbase.io · 9 модулей · Подключение за 2 недели</p>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 2: REVENUE ============ -->
+  <section class="slide slide-module">
+    <div class="module-inner">
+      <div class="module-screen">
+        <img src="assets/01-revenue.png" alt="Аналитика выручки">
+      </div>
+      <div class="module-text">
+        <div>
+          <div class="eyebrow">Модуль 1 · Выручка</div>
+          <h2>Все деньги клуба <span class="accent">в одном экране</span></h2>
+        </div>
+        <p class="lede">Чистая выручка, прогноз, план/факт и реальные возвраты с причинами — без сборки отчётов из десяти таблиц.</p>
+        <div class="module-shock green">
+          <div class="module-shock-num">+2.26%</div>
+          <div class="module-shock-label">Выше плана за месяц — видно сразу при входе</div>
+        </div>
+        <ul class="module-benefits">
+          <li>Прогноз выручки до конца месяца — никто из конкурентов так не делает</li>
+          <li>Причины возвратов с %: здоровье, финансы, переезд, ошибка платежа</li>
+          <li>Иерархические таблицы — можно проваливаться в детали</li>
+        </ul>
+        <div class="module-target">Кому: <strong>клубам, студиям, сетям, франшизам</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 3: REALIZATION ============ -->
+  <section class="slide slide-module">
+    <div class="module-inner">
+      <div class="module-screen">
+        <img src="assets/02-realization.png" alt="Реализация абонементов">
+      </div>
+      <div class="module-text">
+        <div>
+          <div class="eyebrow">Модуль 2 · Реализация абонементов</div>
+          <h2>Деньги в кассе — <span class="accent-red">это не ваша прибыль</span></h2>
+        </div>
+        <p class="lede">Клиент купил годовой абонемент — деньги пришли. Но это не выручка месяца, это долг на 12 месяцев вперёд. Реализация показывает, сколько вы заработали по факту услуг.</p>
+        <div class="module-shock red">
+          <div class="module-shock-num">8.5 млн ₽</div>
+          <div class="module-shock-label">Скрытый долг перед клиентами в виде услуг</div>
+        </div>
+        <ul class="module-benefits">
+          <li>На сколько месяцев услуг вы уже «продали» — но ещё не оказали</li>
+          <li>Реализация по дням недели — где провал в расписании</li>
+          <li>Сгорания: деньги, которые остались у клуба (но клиент ушёл недовольным)</li>
+        </ul>
+        <div class="module-target">Кому: <strong>студиям, сетям студий, франшизам</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 4: TRAINERS ============ -->
+  <section class="slide slide-module">
+    <div class="module-inner">
+      <div class="module-screen">
+        <img src="assets/03-trainers.png" alt="Аналитика тренеров">
+      </div>
+      <div class="module-text">
+        <div>
+          <div class="eyebrow">Модуль 3 · Тренеры</div>
+          <h2>Кто из тренеров <span class="accent">реально продаёт</span></h2>
+        </div>
+        <p class="lede">Индекс заполняемости групп, конверсия пробных в покупку, динамика по времени дня — видно кого тиражировать, а кому учиться.</p>
+        <div class="module-shock green">
+          <div class="module-shock-num">+46%</div>
+          <div class="module-shock-label">Рост выручки за персональные тренировки за месяц</div>
+        </div>
+        <ul class="module-benefits">
+          <li>Конверсия пробного в покупку по каждому клубу сети</li>
+          <li>Индексы утренних / дневных / вечерних / выходных тренировок</li>
+          <li>Сравнение с прошлым месяцем — рост или провал в %</li>
+        </ul>
+        <div class="module-target">Кому: <strong>студиям и клубам с тренерским составом</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 5: SMART SCHEDULE ============ -->
+  <section class="slide slide-module">
+    <div class="module-inner">
+      <div class="module-screen">
+        <img src="assets/04-smart-schedule.png" alt="Умное расписание">
+      </div>
+      <div class="module-text">
+        <div>
+          <div class="eyebrow">Модуль 4 · Умное расписание <span style="color:var(--orange);">⭐ ТОП</span></div>
+          <h2>Какие тренировки делают вас <span class="accent-red">бедным</span></h2>
+        </div>
+        <p class="lede">Вводите расходы — система раскрашивает расписание по прибыльности. Зелёные слоты приносят деньги, красные — забирают. Сразу видно что закрывать, что поднимать в цене, куда вести трафик.</p>
+        <div class="module-shock orange">
+          <div class="module-shock-num">+610 ₽</div>
+          <div class="module-shock-label">Чистая прибыль в месяц при расходах 325 000 ₽ — на грани</div>
+        </div>
+        <ul class="module-benefits">
+          <li>Карта прибыли по 7 дням × 15 слотам в неделю</li>
+          <li>Рекомендация цены под каждый абонемент для рентабельности</li>
+          <li>Рекомендация тренера на тренировку — в будни и выходные</li>
+          <li>Симулятор: «А что если снизить аренду на 50 000 ₽?»</li>
+        </ul>
+        <div class="module-target">Кому: <strong>студиям и сетям студий</strong> · опробовано на Стретчхаусе</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 6: MARKETING ============ -->
+  <section class="slide slide-module">
+    <div class="module-inner">
+      <div class="module-screen">
+        <img src="assets/05-marketing.png" alt="Аналитика маркетинга">
+      </div>
+      <div class="module-text">
+        <div>
+          <div class="eyebrow">Модуль 5 · Аналитика маркетинга</div>
+          <h2>Полная воронка <span class="accent">от бюджета до выручки</span></h2>
+        </div>
+        <p class="lede">Бюджет → заявки → пробное → пришли → купили → выручка. Один экран на каждый клуб и канал. Сразу видно где конверсия проседает.</p>
+        <div class="module-shock green">
+          <div class="module-shock-num">786%</div>
+          <div class="module-shock-label">ROMI: 193 400 ₽ бюджета → 1 521 185 ₽ выручки</div>
+        </div>
+        <ul class="module-benefits">
+          <li>Сравнение клубов в сети — где конверсия лучше и почему</li>
+          <li>Эффективность каналов — ВК vs Яндекс.Директ по CPL и CAC</li>
+          <li>Тепловая карта поступления заявок: когда ставить активность отдела продаж</li>
+        </ul>
+        <div class="module-target">Кому: <strong>сетям 5–10 студий и клубам с маркетинговым бюджетом</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 7: FUNNEL ============ -->
+  <section class="slide slide-module">
+    <div class="module-inner">
+      <div class="module-screen module-screen-stack">
+        <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);">
+          <img src="assets/06-funnel.png" alt="Воронка лидов">
+        </div>
+        <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);">
+          <img src="assets/06-funnel-heatmap.png" alt="Тепловая карта лидов">
+        </div>
+      </div>
+      <div class="module-text">
+        <div>
+          <div class="eyebrow">Модуль 6 · Воронка лидов</div>
+          <h2>Сколько вы теряете, потому что <span class="accent-red">никто не позвонил</span></h2>
+        </div>
+        <p class="lede">Один экран показывает: сколько заявок пришло, сколько менеджеры обработали, сколько зависли в «дозвониться» неделями. Готовый аргумент для разговора с РОПом.</p>
+        <div class="module-shock red">
+          <div class="module-shock-num">~4.6 млн ₽</div>
+          <div class="module-shock-label">Упущенная выручка из 215 потерянных лидов</div>
+        </div>
+        <ul class="module-benefits">
+          <li>Сколько лидов окончательно потеряны в каждом статусе</li>
+          <li>Среднее время в статусе — где зависают и почему</li>
+          <li>Тепловая карта поступления (день × час) — когда дежурить</li>
+          <li>Распределение по менеджерам — кто ведёт, кто проваливает</li>
+        </ul>
+        <div class="module-target">Кому: <strong>клубам с отделом продаж и РОП</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 8: SALARIES ============ -->
+  <section class="slide slide-module">
+    <div class="module-inner">
+      <div class="module-screen">
+        <img src="assets/07-salaries.png" alt="Зарплаты тренеров">
+      </div>
+      <div class="module-text">
+        <div>
+          <div class="eyebrow">Модуль 7 · Зарплаты тренеров</div>
+          <h2>Сложные KPI считаются <span class="accent">сами</span> — без Excel и споров</h2>
+        </div>
+        <p class="lede">Базовая ставка + грейд-множитель + мотивация за конверсию пробных + бонус за грейд + замены. Раньше — час на тренера в Excel с перепроверкой. Теперь — одна кнопка «Выгрузить».</p>
+        <div class="module-shock green">
+          <div class="module-shock-num">x4</div>
+          <div class="module-shock-label">Звёздный тренер с высокой конверсией зарабатывает в 4 раза больше</div>
+        </div>
+        <ul class="module-benefits">
+          <li>Грейды и множители — мотивация для роста тренера</li>
+          <li>Двусторонний учёт замен: кто подменял, кого заменяли</li>
+          <li>Конверсия пробного в покупку — попадает прямо в зарплату</li>
+        </ul>
+        <div class="module-target">Кому: <strong>студиям и клубам со сложной системой мотивации</strong> · кейсы МВТ Пилатес и Стретчхаус</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 9: CLIENT BASE ============ -->
+  <section class="slide slide-module">
+    <div class="module-inner">
+      <div class="module-screen">
+        <img src="assets/08-client-base.png" alt="Аналитика клиентской базы">
+      </div>
+      <div class="module-text">
+        <div>
+          <div class="eyebrow">Модуль 8 · Аналитика клиентской базы</div>
+          <h2>Возвращайте клиентов <span class="accent">до того</span> как они уйдут</h2>
+        </div>
+        <p class="lede">База сжимается тихо. Сначала пропускают одну тренировку, потом две, потом не приходят месяц — а вы узнаёте об этом, когда уже поздно. Аналитика показывает риск оттока заранее.</p>
+        <div class="module-shock red">
+          <div class="module-shock-num">44.5%</div>
+          <div class="module-shock-label">Не продлили абонемент в течение 30 дней — «дырявое ведро»</div>
+        </div>
+        <ul class="module-benefits">
+          <li>Динамика активной базы за месяц — рост или сжатие</li>
+          <li>Сегментация: золотые / нормальные / спящие / неактивные</li>
+          <li>LTV в разрезах: общий, с абонементом, только абонементы</li>
+          <li>Возрастные и гендерные срезы для маркетинговых решений</li>
+        </ul>
+        <div class="module-target">Кому: <strong>клубам и сетям, кто думает об удержании</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 10: SUMMARY ============ -->
+  <section class="slide slide-summary">
+    <div class="eyebrow">Главное</div>
+    <h2>4 модуля прямо закрывают <span class="accent">4 главные боли</span> фитнес-бизнеса</h2>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="job-num">01</div>
+        <h3>Не быть узким местом</h3>
+        <div class="module">Модуль «Воронка»</div>
+        <p>РОП и владелец видят провалы в коммуникации с лидами — без ручной проверки каждого статуса</p>
+      </div>
+      <div class="summary-card">
+        <div class="job-num">02</div>
+        <h3>Видеть реальные деньги</h3>
+        <div class="module">«Реализация» + «Умное расписание»</div>
+        <p>Скрытый долг перед клиентами + карта прибыли по слотам расписания. Касса ≠ прибыль</p>
+      </div>
+      <div class="summary-card">
+        <div class="job-num">03</div>
+        <h3>Видеть кто засыпает</h3>
+        <div class="module">«Аналитика клиентской базы»</div>
+        <p>44.5% не продлевают — но видно заранее, кого ещё можно вернуть</p>
+      </div>
+      <div class="summary-card">
+        <div class="job-num">04</div>
+        <h3>Зарплата без Excel</h3>
+        <div class="module">«Зарплаты тренеров»</div>
+        <p>Грейды, мотивация за конверсию, замены — всё автоматически</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 11: PRICING ============ -->
+  <section class="slide slide-pricing">
+    <div class="eyebrow">Стоимость</div>
+    <h2>Простая подписка. Подключение за 2 недели.</h2>
+    <p class="lede">Один модуль из 9 уже включён в тариф PRO. Дополнительные модули — фиксированная цена за подключение + ежемесячная подписка.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card featured">
+        <h3>Тариф PRO + 1 модуль</h3>
+        <p class="price-desc">Любой модуль на выбор</p>
+        <div class="price">В составе тарифа</div>
+        <div class="price-add">Уже доступно клиентам PRO</div>
+        <ul>
+          <li>Подключение и настройка за 2 недели</li>
+          <li>Сопровождение Fitbase Lab</li>
+          <li>AI-помощник по дашбордам</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <h3>Дополнительные модули</h3>
+        <p class="price-desc">Любой следующий модуль</p>
+        <div class="price">25 000 ₽ <small>единоразово</small></div>
+        <div class="price-add">+ 5 000 ₽/мес за сопровождение</div>
+        <ul>
+          <li>Сборка под ваш клуб</li>
+          <li>Доработка под бизнес-процессы</li>
+          <li>Доступ через bi.fitbase.io</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 12: CTA ============ -->
+  <section class="slide slide-cta">
+    <div>
+      <div class="eyebrow">Бесплатный разбор</div>
+      <h2>Покажем дыры вашего клуба <span class="accent">на ваших данных</span></h2>
+      <p class="lede">Финансовый аналитик Fitbase подключит дашборды к вашей лицензии и за 30 минут покажет: сколько денег вы должны клиентам, где зависают лиды, какие тренировки убыточны и какие тренеры реально продают.</p>
+      <a href="https://fitbasespb-tech.github.io/fitbase-analytics-landing/#cta" class="cta-button">Получить разбор моего клуба →</a>
+      <div class="cta-perks">
+        <span>30 минут</span>
+        <span>Бесплатно</span>
+        <span>На ваших данных</span>
+        <span>Без обязательств</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ NAVIGATION ============ -->
+<div class="deck-hint">← → или Space для перехода между слайдами</div>
+<div class="deck-nav">
+  <button class="nav-btn" id="prev" aria-label="Назад">←</button>
+  <div class="nav-counter"><strong id="current">1</strong> / <span id="total">12</span></div>
+  <button class="nav-btn" id="next" aria-label="Вперёд">→</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const deck = document.getElementById('deck');
+const progressBar = document.getElementById('progress');
+const currentEl = document.getElementById('current');
+const totalEl = document.getElementById('total');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+
+let currentSlide = 0;
+const total = slides.length;
+totalEl.textContent = total;
+
+// Show hint briefly on load
+deck.classList.add('show-hint');
+setTimeout(() => deck.classList.remove('show-hint'), 4000);
+
+function goTo(idx) {
+  if (idx < 0 || idx >= total) return;
+  slides[currentSlide].classList.remove('active');
+  currentSlide = idx;
+  slides[currentSlide].classList.add('active');
+  currentEl.textContent = currentSlide + 1;
+  progressBar.style.width = ((currentSlide + 1) / total * 100) + '%';
+  prevBtn.disabled = currentSlide === 0;
+  nextBtn.disabled = currentSlide === total - 1;
+  // Sync hash for deep-link
+  history.replaceState(null, '', '#' + (currentSlide + 1));
+}
+
+prevBtn.addEventListener('click', () => goTo(currentSlide - 1));
+nextBtn.addEventListener('click', () => goTo(currentSlide + 1));
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+    e.preventDefault();
+    goTo(currentSlide + 1);
+  } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    e.preventDefault();
+    goTo(currentSlide - 1);
+  } else if (e.key === 'Home') {
+    goTo(0);
+  } else if (e.key === 'End') {
+    goTo(total - 1);
+  }
+});
+
+// Touch swipe
+let touchStartX = 0;
+document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].screenX - touchStartX;
+  if (Math.abs(dx) < 50) return;
+  if (dx < 0) goTo(currentSlide + 1);
+  else goTo(currentSlide - 1);
+}, { passive: true });
+
+// Deep-link from hash
+const initial = parseInt(location.hash.replace('#', ''), 10);
+if (initial && initial >= 1 && initial <= total) {
+  goTo(initial - 1);
+} else {
+  goTo(0);
+}
+</script>
+
+</body>
+</html>
