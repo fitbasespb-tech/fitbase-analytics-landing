@@ -127,17 +127,11 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   align-items: center;
 }
 .module-screen {
-  background: #fff;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  box-shadow: 0 30px 60px -20px rgba(60,103,214,0.18);
-  overflow: hidden;
   position: relative;
+  filter: drop-shadow(0 30px 60px rgba(60,103,214,0.18));
 }
-.module-screen img {
-  width: 100%;
-  height: auto;
-  display: block;
+.module-screen .mock {
+  border: 1px solid var(--border);
 }
 .module-text { display: flex; flex-direction: column; gap: 24px; }
 .module-text h2 .accent { color: var(--blue); }
@@ -195,6 +189,212 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
 
 /* Two-screen variant (e.g. funnel + heatmap) */
 .module-screen-stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* ============ INLINE MOCKS ============ */
+.mock {
+  width: 100%;
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px;
+  position: relative;
+}
+.mock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.mock-head-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+.mock-head-sub { font-size: 12px; color: var(--grey); }
+.mock-dots { display: flex; gap: 6px; }
+.mock-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--card-002); }
+
+.mock-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.mock-kpi {
+  background: var(--canvas);
+  border-radius: 12px;
+  padding: 14px;
+}
+.mock-kpi.green { background: var(--green-10); }
+.mock-kpi.red { background: var(--red-10); }
+.mock-kpi.orange { background: var(--orange-10); }
+.mock-kpi.blue { background: var(--blue-10); }
+.mock-kpi-label { font-size: 11px; color: var(--grey); margin-bottom: 4px; font-weight: 500; }
+.mock-kpi-val { font-size: 20px; font-weight: 700; color: var(--blue-dk); letter-spacing: -0.01em; }
+.mock-kpi.green .mock-kpi-val { color: var(--green); }
+.mock-kpi.red .mock-kpi-val { color: var(--red); }
+.mock-kpi.orange .mock-kpi-val { color: var(--orange); }
+.mock-kpi-delta { font-size: 11px; margin-top: 2px; }
+.mock-kpi-delta.up { color: var(--green); }
+.mock-kpi-delta.down { color: var(--red); }
+
+/* Bar charts */
+.mock-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 100px;
+  padding: 8px 0;
+}
+.mock-bars .bar {
+  flex: 1;
+  background: var(--blue);
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  min-height: 4px;
+}
+.mock-bars .bar.dim { background: var(--blue-20); }
+.mock-bars .bar.danger { background: var(--red); }
+.mock-bars .bar.success { background: var(--green); }
+.mock-axis { display: flex; justify-content: space-between; font-size: 10px; color: var(--grey-light); margin-top: 4px; }
+
+/* Donut chart (CSS conic) */
+.mock-donut {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.mock-donut::after {
+  content: '';
+  width: 86px; height: 86px;
+  border-radius: 50%;
+  background: #fff;
+  position: absolute;
+}
+.mock-donut-label {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.mock-donut-label .v { font-size: 18px; font-weight: 700; color: var(--ink); }
+.mock-donut-label .l { font-size: 10px; color: var(--grey); }
+
+.mock-legend { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+.mock-legend-row { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.mock-legend-row .sw { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.mock-legend-row .pct { margin-left: auto; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* Tables */
+.mock-rows { display: flex; flex-direction: column; gap: 8px; }
+.mock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--canvas);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.mock-row.green { background: var(--green-10); border-left: 3px solid var(--green); }
+.mock-row.red { background: var(--red-10); border-left: 3px solid var(--red); }
+.mock-row.blue { background: var(--blue-10); border-left: 3px solid var(--blue); }
+.mock-row-label { font-weight: 600; color: var(--ink); }
+.mock-row-meta { font-size: 11px; color: var(--grey); margin-top: 2px; }
+.mock-row-right { text-align: right; }
+.mock-row-val { font-size: 15px; font-weight: 700; color: var(--blue-dk); }
+.mock-row-val.green { color: var(--green); }
+.mock-row-val.red { color: var(--red); }
+.mock-row-val s { color: var(--grey-light); font-weight: 400; font-size: 11px; display: block; margin-top: 2px; }
+
+/* Schedule heatmap */
+.mock-week {
+  display: grid;
+  grid-template-columns: 36px repeat(8, 1fr);
+  gap: 4px;
+}
+.mock-week-cell {
+  height: 30px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+}
+.mock-day-label {
+  background: transparent !important;
+  color: var(--grey);
+  font-size: 11px;
+  padding-left: 4px;
+  justify-content: flex-start;
+}
+.mock-cell-empty { background: #F3F5F8; color: var(--grey-light); }
+.mock-cell-green { background: #C0E5A4; color: #2C6D0A; }
+.mock-cell-green-d { background: #6FBF3D; color: #fff; }
+.mock-cell-red { background: #F2B5B5; color: #6F0606; }
+.mock-cell-red-d { background: #EC5B5B; color: #fff; }
+
+/* Heat lead heatmap */
+.mock-heat {
+  display: grid;
+  grid-template-columns: 28px repeat(8, 1fr);
+  gap: 2px;
+}
+.mock-heat-cell {
+  height: 22px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+}
+.mock-heat-l1 { background: #FEEBC8; color: #7A4500; }
+.mock-heat-l2 { background: #FBC993; color: #6E3800; }
+.mock-heat-l3 { background: #F8A04A; color: #fff; }
+.mock-heat-l4 { background: #ED7B17; color: #fff; }
+.mock-heat-l5 { background: #C75808; color: #fff; }
+
+/* Funnel */
+.mock-funnel-list { display: flex; flex-direction: column; gap: 6px; }
+.mock-fstep {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--blue-10);
+}
+.mock-fstep.warn { background: var(--orange-10); }
+.mock-fstep.danger { background: var(--red-10); }
+.mock-fstep.success { background: var(--green-10); }
+.mock-fstep-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.mock-fstep-val { font-size: 18px; font-weight: 700; color: var(--blue-dk); }
+.mock-fstep.warn .mock-fstep-val { color: var(--orange); }
+.mock-fstep.danger .mock-fstep-val { color: var(--red); }
+.mock-fstep.success .mock-fstep-val { color: var(--green); }
+.mock-farrow { text-align: center; color: var(--grey-light); font-size: 12px; }
+
+.mock-bignum {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--blue-dk);
+  margin-bottom: 6px;
+}
+.mock-bignum.red { color: var(--red); }
+.mock-bignum.green { color: var(--green); }
+.mock-bignum.orange { color: var(--orange); }
+.mock-bigsub { font-size: 13px; color: var(--grey); margin-bottom: 16px; }
+
+.mock-warn {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--orange-10);
+  border-radius: 12px;
+  border-left: 3px solid var(--orange);
+}
+.mock-warn-title { font-size: 13px; font-weight: 700; color: var(--orange); margin-bottom: 2px; }
+.mock-warn-text { font-size: 12px; color: var(--grey); line-height: 1.4; }
 
 /* ============ SUMMARY SLIDE ============ */
 .slide-summary {
@@ -438,7 +638,36 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   <section class="slide slide-module">
     <div class="module-inner">
       <div class="module-screen">
-        <img src="assets/01-revenue.png" alt="Аналитика выручки">
+        <div class="mock">
+          <div class="mock-head">
+            <div><div class="mock-head-title">Аналитика выручки</div><div class="mock-head-sub">Январь 2026 · все клубы</div></div>
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mock-kpis">
+            <div class="mock-kpi blue"><div class="mock-kpi-label">Итоговая выручка</div><div class="mock-kpi-val">5 726 423 ₽</div></div>
+            <div class="mock-kpi green"><div class="mock-kpi-label">Следование плану</div><div class="mock-kpi-val">+126 423 ₽</div><div class="mock-kpi-delta up">▲ 2.26% от плана</div></div>
+            <div class="mock-kpi blue"><div class="mock-kpi-label">Прогноз до конца месяца</div><div class="mock-kpi-val">6 700 000 ₽</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px;">
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;">Выручка по дням</div>
+              <div class="mock-bars">
+                <div class="bar" style="height:30%;"></div><div class="bar" style="height:45%;"></div><div class="bar" style="height:25%;"></div><div class="bar" style="height:60%;"></div><div class="bar" style="height:40%;"></div><div class="bar" style="height:70%;"></div><div class="bar" style="height:55%;"></div><div class="bar" style="height:80%;"></div><div class="bar" style="height:65%;"></div><div class="bar" style="height:75%;"></div><div class="bar" style="height:50%;"></div><div class="bar" style="height:85%;"></div><div class="bar" style="height:90%;"></div><div class="bar" style="height:70%;"></div><div class="bar" style="height:60%;"></div>
+              </div>
+              <div class="mock-axis"><span>1 янв</span><span>15 янв</span><span>31 янв</span></div>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;">Причины возвратов</div>
+              <div class="mock-legend">
+                <div class="mock-legend-row"><span class="sw" style="background:var(--blue-dk);"></span>По здоровью<span class="pct">25.0%</span></div>
+                <div class="mock-legend-row"><span class="sw" style="background:var(--blue);"></span>Финансовые<span class="pct">20.8%</span></div>
+                <div class="mock-legend-row"><span class="sw" style="background:#7BC4FF;"></span>Другой абонемент<span class="pct">20.8%</span></div>
+                <div class="mock-legend-row"><span class="sw" style="background:var(--blue-20);"></span>Переезд<span class="pct">20.8%</span></div>
+                <div class="mock-legend-row"><span class="sw" style="background:var(--red);"></span>Ошибка платежа<span class="pct">12.5%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="module-text">
         <div>
@@ -464,7 +693,34 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   <section class="slide slide-module">
     <div class="module-inner">
       <div class="module-screen">
-        <img src="assets/02-realization.png" alt="Реализация абонементов">
+        <div class="mock">
+          <div class="mock-head">
+            <div><div class="mock-head-title">Реализация абонементов</div><div class="mock-head-sub">Долг клуба перед клиентами</div></div>
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div style="text-align:center;padding:24px 0 8px;">
+            <div class="mock-bignum red">8 560 496 ₽</div>
+            <div class="mock-bigsub">Нереализованные услуги — деньги, которые вы должны вернуть в виде тренировок</div>
+          </div>
+          <div class="mock-kpis">
+            <div class="mock-kpi"><div class="mock-kpi-label">Осталось тренировок</div><div class="mock-kpi-val">24 596</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Активных абонементов</div><div class="mock-kpi-val">397</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Реализовано / мес</div><div class="mock-kpi-val">1.25 млн</div></div>
+          </div>
+          <div class="mock-warn">
+            <div class="mock-warn-title">⚠ Хватит на 6.8 месяцев работы</div>
+            <div class="mock-warn-text">Если прямо сейчас перестанете продавать абонементы — оказывать услуги нужно ещё больше полугода</div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:8px;align-items:center;font-size:11px;color:var(--grey);">
+            <div style="flex:1;height:8px;background:var(--card-002);border-radius:4px;overflow:hidden;display:flex;">
+              <div style="width:60%;background:var(--blue);"></div>
+              <div style="width:30%;background:var(--orange);"></div>
+              <div style="width:10%;background:var(--red);"></div>
+            </div>
+            <span><span style="display:inline-block;width:8px;height:8px;background:var(--blue);border-radius:2px;"></span> За посещения 60%</span>
+            <span><span style="display:inline-block;width:8px;height:8px;background:var(--orange);border-radius:2px;"></span> Сгорания 30%</span>
+          </div>
+        </div>
       </div>
       <div class="module-text">
         <div>
@@ -490,7 +746,35 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   <section class="slide slide-module">
     <div class="module-inner">
       <div class="module-screen">
-        <img src="assets/03-trainers.png" alt="Аналитика тренеров">
+        <div class="mock">
+          <div class="mock-head">
+            <div><div class="mock-head-title">Аналитика тренеров</div><div class="mock-head-sub">Январь 2026 · 18 тренеров</div></div>
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mock-kpis">
+            <div class="mock-kpi blue"><div class="mock-kpi-label">Конверсия пробного</div><div class="mock-kpi-val">40.54%</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Индекс групп</div><div class="mock-kpi-val">6.30</div></div>
+            <div class="mock-kpi green"><div class="mock-kpi-label">Персоналки, ₽</div><div class="mock-kpi-val">192 663</div><div class="mock-kpi-delta up">▲ +46% к прошлому мес</div></div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;margin-top:8px;">Индексы тренировок по времени</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;">
+            <div class="mock-kpi green"><div class="mock-kpi-label">Утренние</div><div class="mock-kpi-val" style="font-size:18px;">6.29</div><div class="mock-kpi-delta up">▲ +23%</div></div>
+            <div class="mock-kpi green"><div class="mock-kpi-label">Дневные</div><div class="mock-kpi-val" style="font-size:18px;">6.44</div><div class="mock-kpi-delta up">▲ +29%</div></div>
+            <div class="mock-kpi green"><div class="mock-kpi-label">Вечерние</div><div class="mock-kpi-val" style="font-size:18px;">6.38</div><div class="mock-kpi-delta up">▲ +7%</div></div>
+            <div class="mock-kpi green"><div class="mock-kpi-label">Выходные</div><div class="mock-kpi-val" style="font-size:18px;">6.09</div><div class="mock-kpi-delta up">▲ +10%</div></div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;">Анализ продаж по клубам</div>
+          <div class="mock-rows">
+            <div class="mock-row">
+              <div><div class="mock-row-label">Клуб 1</div><div class="mock-row-meta">70 пробных → 31 покупка</div></div>
+              <div class="mock-row-right"><div class="mock-row-val green">44.29%</div><div class="mock-row-meta">504 553 ₽</div></div>
+            </div>
+            <div class="mock-row">
+              <div><div class="mock-row-label">Клуб 2</div><div class="mock-row-meta">41 пробных → 14 покупок</div></div>
+              <div class="mock-row-right"><div class="mock-row-val red">34.15%</div><div class="mock-row-meta">347 600 ₽</div></div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="module-text">
         <div>
@@ -516,7 +800,83 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   <section class="slide slide-module">
     <div class="module-inner">
       <div class="module-screen">
-        <img src="assets/04-smart-schedule.png" alt="Умное расписание">
+        <div class="mock">
+          <div class="mock-head">
+            <div><div class="mock-head-title">Умное расписание · Студия «Алёнушка»</div><div class="mock-head-sub">Расходы 325 000 ₽ / мес</div></div>
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;">
+            <div class="mock-kpi orange"><div class="mock-kpi-label">Чистая прибыль</div><div class="mock-kpi-val">+610 ₽</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Прибыльных слотов</div><div class="mock-kpi-val">42%</div></div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;">Карта прибыли расписания</div>
+          <div class="mock-week">
+            <div class="mock-week-cell mock-day-label">ПН</div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-red">−885</div>
+            <div class="mock-week-cell mock-cell-red">−678</div>
+            <div class="mock-week-cell mock-cell-red-d">−1.2К</div>
+            <div class="mock-week-cell mock-cell-green">+1.4К</div>
+            <div class="mock-week-cell mock-cell-green-d">+2.8К</div>
+            <div class="mock-week-cell mock-cell-green-d">+3.1К</div>
+            <div class="mock-week-cell mock-cell-green">+2.8К</div>
+
+            <div class="mock-week-cell mock-day-label">ВТ</div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-red-d">−1.3К</div>
+            <div class="mock-week-cell mock-cell-red">−871</div>
+            <div class="mock-week-cell mock-cell-green">+1.9К</div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-green">+2.0К</div>
+            <div class="mock-week-cell mock-cell-green-d">+2.9К</div>
+            <div class="mock-week-cell mock-cell-red">−1.0К</div>
+
+            <div class="mock-week-cell mock-day-label">СР</div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-red-d">−1.9К</div>
+            <div class="mock-week-cell mock-cell-red">−442</div>
+            <div class="mock-week-cell mock-cell-red">−972</div>
+            <div class="mock-week-cell mock-cell-green">+2.4К</div>
+            <div class="mock-week-cell mock-cell-red">−1.4К</div>
+            <div class="mock-week-cell mock-cell-green-d">+3.5К</div>
+            <div class="mock-week-cell mock-cell-green-d">+4.7К</div>
+
+            <div class="mock-week-cell mock-day-label">ЧТ</div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-red">−1.3К</div>
+            <div class="mock-week-cell mock-cell-red">−1.5К</div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-green">+1.9К</div>
+            <div class="mock-week-cell mock-cell-green">+1.8К</div>
+            <div class="mock-week-cell mock-cell-red">−1.5К</div>
+
+            <div class="mock-week-cell mock-day-label">ПТ</div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-green">+2.1К</div>
+            <div class="mock-week-cell mock-cell-red">−1.7К</div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-green">+2.2К</div>
+            <div class="mock-week-cell mock-cell-green">+2.4К</div>
+
+            <div class="mock-week-cell mock-day-label">СБ</div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-empty"></div>
+            <div class="mock-week-cell mock-cell-red-d">−2.4К</div>
+            <div class="mock-week-cell mock-cell-red">−1.8К</div>
+            <div class="mock-week-cell mock-cell-red">−1.8К</div>
+            <div class="mock-week-cell mock-cell-red">−924</div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:14px;font-size:11px;color:var(--grey);">
+            <span><span style="display:inline-block;width:10px;height:10px;background:#6FBF3D;border-radius:2px;vertical-align:middle;margin-right:4px;"></span>Прибыльные</span>
+            <span><span style="display:inline-block;width:10px;height:10px;background:#EC5B5B;border-radius:2px;vertical-align:middle;margin-right:4px;"></span>Убыточные</span>
+            <span><span style="display:inline-block;width:10px;height:10px;background:#F3F5F8;border-radius:2px;vertical-align:middle;margin-right:4px;"></span>Нет тренировок</span>
+          </div>
+        </div>
       </div>
       <div class="module-text">
         <div>
@@ -543,7 +903,40 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   <section class="slide slide-module">
     <div class="module-inner">
       <div class="module-screen">
-        <img src="assets/05-marketing.png" alt="Аналитика маркетинга">
+        <div class="mock">
+          <div class="mock-head">
+            <div><div class="mock-head-title">Аналитика отдела маркетинга</div><div class="mock-head-sub">Январь–Февраль 2026 · 2 клуба</div></div>
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div style="text-align:center;padding:8px 0;margin-bottom:14px;">
+            <div class="mock-bignum green">786%</div>
+            <div class="mock-bigsub">ROMI: 193 400 ₽ → 1 521 185 ₽ выручки</div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;">Сравнение клубов по конверсии</div>
+          <div class="mock-rows" style="margin-bottom:14px;">
+            <div class="mock-row green">
+              <div><div class="mock-row-label">Город 2 — 116 300 ₽ бюджета</div><div class="mock-row-meta">285 заявок → 35 покупок</div></div>
+              <div class="mock-row-right"><div class="mock-row-val green">11.98%</div><div class="mock-row-meta">1 087 000 ₽</div></div>
+            </div>
+            <div class="mock-row red">
+              <div><div class="mock-row-label">Город 1 — 77 100 ₽ бюджета</div><div class="mock-row-meta">152 заявки → 14 покупок</div></div>
+              <div class="mock-row-right"><div class="mock-row-val red">8.89%</div><div class="mock-row-meta">434 185 ₽</div></div>
+            </div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;">Эффективность каналов (CAC, ₽)</div>
+          <div style="display:flex;gap:14px;align-items:flex-end;height:80px;padding:0 20px;">
+            <div style="flex:1;text-align:center;">
+              <div style="height:62px;background:var(--blue-dk);border-radius:6px 6px 0 0;margin-bottom:6px;"></div>
+              <div style="font-size:11px;font-weight:600;">Direct</div>
+              <div style="font-size:10px;color:var(--grey);">25.5К</div>
+            </div>
+            <div style="flex:1;text-align:center;">
+              <div style="height:50px;background:var(--blue);border-radius:6px 6px 0 0;margin-bottom:6px;"></div>
+              <div style="font-size:11px;font-weight:600;">VK</div>
+              <div style="font-size:10px;color:var(--green);">20.0К ↓</div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="module-text">
         <div>
@@ -568,12 +961,59 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   <!-- ============ SLIDE 7: FUNNEL ============ -->
   <section class="slide slide-module">
     <div class="module-inner">
-      <div class="module-screen module-screen-stack">
-        <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);">
-          <img src="assets/06-funnel.png" alt="Воронка лидов">
-        </div>
-        <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border);">
-          <img src="assets/06-funnel-heatmap.png" alt="Тепловая карта лидов">
+      <div class="module-screen">
+        <div class="mock">
+          <div class="mock-head">
+            <div><div class="mock-head-title">Аналитика по воронке</div><div class="mock-head-sub">Январь–Май 2026 · 777 новых заявок</div></div>
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mock-funnel-list" style="margin-bottom:18px;">
+            <div class="mock-fstep">
+              <div class="mock-fstep-label">Новых заявок</div>
+              <div class="mock-fstep-val">777</div>
+            </div>
+            <div class="mock-farrow">↓</div>
+            <div class="mock-fstep warn">
+              <div class="mock-fstep-label">В работе у менеджера</div>
+              <div class="mock-fstep-val">182</div>
+            </div>
+            <div class="mock-farrow">↓</div>
+            <div class="mock-fstep danger">
+              <div class="mock-fstep-label">⚠ Не дозвонились (потеряны)</div>
+              <div class="mock-fstep-val">111</div>
+            </div>
+            <div class="mock-farrow">↓</div>
+            <div class="mock-fstep warn">
+              <div class="mock-fstep-label">На пробном, не дожаты</div>
+              <div class="mock-fstep-val">104</div>
+            </div>
+            <div class="mock-farrow">↓</div>
+            <div class="mock-fstep success">
+              <div class="mock-fstep-label">✓ Купили</div>
+              <div class="mock-fstep-val">51</div>
+            </div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;">Тепловая карта поступления (день × час)</div>
+          <div class="mock-heat">
+            <div class="mock-heat-cell mock-day-label" style="color:var(--grey);font-size:10px;">ПН</div>
+            <div class="mock-heat-cell mock-heat-l1">5</div><div class="mock-heat-cell mock-heat-l2">14</div><div class="mock-heat-cell mock-heat-l4">45</div><div class="mock-heat-cell mock-heat-l5">47</div><div class="mock-heat-cell mock-heat-l3">31</div><div class="mock-heat-cell mock-heat-l3">30</div><div class="mock-heat-cell mock-heat-l4">40</div><div class="mock-heat-cell mock-heat-l4">46</div>
+            <div class="mock-heat-cell mock-day-label" style="color:var(--grey);font-size:10px;">ВТ</div>
+            <div class="mock-heat-cell mock-heat-l1">6</div><div class="mock-heat-cell mock-heat-l2">16</div><div class="mock-heat-cell mock-heat-l3">27</div><div class="mock-heat-cell mock-heat-l5">50</div><div class="mock-heat-cell mock-heat-l3">32</div><div class="mock-heat-cell mock-heat-l4">39</div><div class="mock-heat-cell mock-heat-l4">43</div><div class="mock-heat-cell mock-heat-l4">47</div>
+            <div class="mock-heat-cell mock-day-label" style="color:var(--grey);font-size:10px;">СР</div>
+            <div class="mock-heat-cell mock-heat-l1">2</div><div class="mock-heat-cell mock-heat-l2">11</div><div class="mock-heat-cell mock-heat-l5">50</div><div class="mock-heat-cell mock-heat-l4">45</div><div class="mock-heat-cell mock-heat-l3">36</div><div class="mock-heat-cell mock-heat-l3">30</div><div class="mock-heat-cell mock-heat-l4">40</div><div class="mock-heat-cell mock-heat-l4">47</div>
+            <div class="mock-heat-cell mock-day-label" style="color:var(--grey);font-size:10px;">ЧТ</div>
+            <div class="mock-heat-cell mock-heat-l1">7</div><div class="mock-heat-cell mock-heat-l2">17</div><div class="mock-heat-cell mock-heat-l3">25</div><div class="mock-heat-cell mock-heat-l4">43</div><div class="mock-heat-cell mock-heat-l4">48</div><div class="mock-heat-cell mock-heat-l4">40</div><div class="mock-heat-cell mock-heat-l4">39</div><div class="mock-heat-cell mock-heat-l4">49</div>
+            <div class="mock-heat-cell mock-day-label" style="color:var(--grey);font-size:10px;">ПТ</div>
+            <div class="mock-heat-cell mock-heat-l3">28</div><div class="mock-heat-cell mock-heat-l2">10</div><div class="mock-heat-cell mock-heat-l4">44</div><div class="mock-heat-cell mock-heat-l5">50</div><div class="mock-heat-cell mock-heat-l3">27</div><div class="mock-heat-cell mock-heat-l3">35</div><div class="mock-heat-cell mock-heat-l4">40</div><div class="mock-heat-cell mock-heat-l4">38</div>
+            <div class="mock-heat-cell mock-day-label" style="color:var(--grey);font-size:10px;">СБ</div>
+            <div class="mock-heat-cell mock-heat-l2">15</div><div class="mock-heat-cell mock-heat-l1">5</div><div class="mock-heat-cell mock-heat-l3">21</div><div class="mock-heat-cell mock-heat-l3">27</div><div class="mock-heat-cell mock-heat-l3">30</div><div class="mock-heat-cell mock-heat-l2">19</div><div class="mock-heat-cell mock-heat-l3">27</div><div class="mock-heat-cell mock-heat-l3">30</div>
+            <div class="mock-heat-cell mock-day-label" style="color:var(--grey);font-size:10px;">ВС</div>
+            <div class="mock-heat-cell mock-heat-l1">6</div><div class="mock-heat-cell mock-heat-l1">6</div><div class="mock-heat-cell mock-heat-l3">28</div><div class="mock-heat-cell mock-heat-l2">11</div><div class="mock-heat-cell mock-heat-l3">22</div><div class="mock-heat-cell mock-heat-l1">11</div><div class="mock-heat-cell mock-heat-l3">29</div><div class="mock-heat-cell mock-heat-l2">16</div>
+          </div>
+          <div class="mock-warn">
+            <div class="mock-warn-title">~4.6 млн ₽ упущенной выручки</div>
+            <div class="mock-warn-text">215 потерянных лидов × средний чек 21 700 ₽</div>
+          </div>
         </div>
       </div>
       <div class="module-text">
@@ -601,7 +1041,55 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   <section class="slide slide-module">
     <div class="module-inner">
       <div class="module-screen">
-        <img src="assets/07-salaries.png" alt="Зарплаты тренеров">
+        <div class="mock">
+          <div class="mock-head">
+            <div><div class="mock-head-title">Зарплаты тренеров · Февраль 2026</div><div class="mock-head-sub">18 тренеров · сложные KPI без Excel</div></div>
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;">Топ-3 тренера по итоговой ЗП</div>
+          <div class="mock-rows">
+            <div class="mock-row">
+              <div>
+                <div class="mock-row-label">Анна П. · Грейд 1</div>
+                <div class="mock-row-meta">65 групп · 9 персон · конверсия 44%</div>
+              </div>
+              <div class="mock-row-right">
+                <div class="mock-row-val">56 820 ₽</div>
+                <div class="mock-row-meta">Мотивация +800 ₽</div>
+              </div>
+            </div>
+            <div class="mock-row">
+              <div>
+                <div class="mock-row-label">Иван К. · Грейд 1</div>
+                <div class="mock-row-meta">65 групп · 3 персоны · конверсия 27%</div>
+              </div>
+              <div class="mock-row-right">
+                <div class="mock-row-val">52 180 ₽</div>
+                <div class="mock-row-meta">Мотивация +1 000 ₽</div>
+              </div>
+            </div>
+            <div class="mock-row green">
+              <div>
+                <div class="mock-row-label">Елена С. · Грейд 3 ⭐</div>
+                <div class="mock-row-meta">57 групп · конверсия пробных <strong style="color:var(--green);">64.7%</strong></div>
+              </div>
+              <div class="mock-row-right">
+                <div class="mock-row-val green">40 740 ₽</div>
+                <div class="mock-row-meta"><strong style="color:var(--green);">+9 240 ₽ грейд</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-warn" style="background:var(--green-10);border-left-color:var(--green);">
+            <div class="mock-warn-title" style="color:var(--green);">x4 — звезда зарабатывает в 4 раза больше мотивации</div>
+            <div class="mock-warn-text">Грейды + KPI + замены автоматически — больше нет Excel, перепроверок и споров</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+            <span style="background:var(--blue-10);color:var(--blue-dk);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;">Базовая ставка</span>
+            <span style="background:var(--blue-10);color:var(--blue-dk);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;">× Грейд</span>
+            <span style="background:var(--blue-10);color:var(--blue-dk);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;">+ Мотивация</span>
+            <span style="background:var(--blue-10);color:var(--blue-dk);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;">+ Замены</span>
+          </div>
+        </div>
       </div>
       <div class="module-text">
         <div>
@@ -627,7 +1115,29 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   <section class="slide slide-module">
     <div class="module-inner">
       <div class="module-screen">
-        <img src="assets/08-client-base.png" alt="Аналитика клиентской базы">
+        <div class="mock">
+          <div class="mock-head">
+            <div><div class="mock-head-title">Аналитика клиентской базы</div><div class="mock-head-sub">Декабрь 2025 – Февраль 2026 · 3 клуба</div></div>
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="mock-kpis">
+            <div class="mock-kpi"><div class="mock-kpi-label">Активные сейчас</div><div class="mock-kpi-val">253</div></div>
+            <div class="mock-kpi red"><div class="mock-kpi-label">Динамика к прошлому мес</div><div class="mock-kpi-val">−35</div><div class="mock-kpi-delta down">▼ −12% · база сжимается</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-label">Средний LTV</div><div class="mock-kpi-val">39 803 ₽</div></div>
+          </div>
+          <div style="background:var(--red-10);border-radius:12px;padding:20px;margin-bottom:14px;text-align:center;">
+            <div class="mock-bignum red" style="font-size:48px;">44.5%</div>
+            <div style="font-size:14px;color:var(--ink);font-weight:600;margin-top:6px;">не продлили абонемент в течение 30 дней</div>
+            <div style="font-size:12px;color:var(--grey);margin-top:6px;">«Дырявое ведро», в которое вы льёте новый трафик</div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;">Сегментация базы</div>
+          <div class="mock-legend">
+            <div class="mock-legend-row"><span class="sw" style="background:#FFD700;"></span>Золотые<span class="pct">18%</span></div>
+            <div class="mock-legend-row"><span class="sw" style="background:var(--blue);"></span>Нормальные<span class="pct">42%</span></div>
+            <div class="mock-legend-row"><span class="sw" style="background:var(--orange);"></span>Спящие<span class="pct">25%</span></div>
+            <div class="mock-legend-row"><span class="sw" style="background:var(--red);"></span>Неактивные<span class="pct">15%</span></div>
+          </div>
+        </div>
       </div>
       <div class="module-text">
         <div>
