@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сколько вы теряете денег в своём фитнес-клубе — Fitbase Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+:root {
+  --blue: #3FABFF;
+  --blue-dk: #3C67D6;
+  --blue-10: #ECF1FF;
+  --blue-20: #CAD9FF;
+  --ink: #333333;
+  --grey: #757885;
+  --grey-light: #9898A5;
+  --canvas: #F3F5F8;
+  --card-002: #EEEFF1;
+  --border: #E4E6EB;
+  --green: #4EB410;
+  --green-10: #EDF7E7;
+  --orange: #F19819;
+  --orange-10: #FEF4E7;
+  --red: #ED3D3D;
+  --red-10: #FDECEC;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue-dk);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+h1 {
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+h2 {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+h3 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+h4 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.lede { font-size: 19px; line-height: 1.55; color: var(--grey); }
+.caveat { font-family: 'Caveat', cursive; font-weight: 700; }
+
+/* Header */
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; }
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--blue-dk);
+  letter-spacing: -0.02em;
+}
+.logo span { color: var(--blue); }
+.header-cta {
+  background: var(--blue);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 28px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(63,171,255,0.35);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(63,171,255,0.45); }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--ink); }
+
+/* ============ HERO ============ */
+.hero {
+  padding: 80px 0 96px;
+  background: linear-gradient(180deg, #fff 0%, var(--canvas) 100%);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.hero h1 { margin: 20px 0 24px; }
+.hero h1 .accent { color: var(--blue); }
+.hero h1 .strike {
+  position: relative;
+  display: inline-block;
+}
+.hero h1 .strike::after {
+  content: '';
+  position: absolute;
+  left: -2%; right: -2%;
+  top: 52%;
+  height: 6px;
+  background: var(--red);
+  border-radius: 3px;
+  transform: rotate(-2deg);
+  opacity: 0.7;
+}
+.hero .lede { margin-bottom: 36px; max-width: 540px; }
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.hero-meta { font-size: 14px; color: var(--grey-light); }
+
+/* Hero mock - dashboard preview */
+.hero-mock {
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 30px 60px -20px rgba(60,103,214,0.18);
+  border: 1px solid var(--blue-20);
+}
+.mock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.mock-title { font-size: 15px; font-weight: 600; color: var(--grey); }
+.mock-dots { display: flex; gap: 6px; }
+.mock-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--card-002); }
+
+.mock-metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.mock-metric {
+  background: var(--canvas);
+  border-radius: 14px;
+  padding: 16px;
+}
+.mock-metric-label { font-size: 12px; color: var(--grey); margin-bottom: 6px; }
+.mock-metric-value { font-size: 22px; font-weight: 700; color: var(--blue-dk); }
+.mock-metric.danger .mock-metric-value { color: var(--red); }
+.mock-metric.success .mock-metric-value { color: var(--green); }
+
+/* Schedule heatmap mock */
+.mock-schedule {
+  display: grid;
+  grid-template-columns: 40px repeat(8, 1fr);
+  gap: 4px;
+  margin-top: 16px;
+}
+.mock-schedule-cell {
+  height: 24px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+}
+.mock-sch-label { color: var(--grey); font-size: 11px; padding-left: 6px; }
+.mock-sch-empty { background: #f5f5f5; }
+.mock-sch-green { background: #C6E9B0; color: #2C6D0A; }
+.mock-sch-red { background: #FAC2C2; color: #8B0F0F; }
+
+/* ============ SHOCK INSIGHTS ============ */
+.insights {
+  padding: 96px 0;
+  background: var(--canvas);
+}
+.insights-header { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+.insights-header h2 { margin: 20px 0 16px; }
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.insight-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px 24px;
+  box-shadow: 0 2px 6px rgba(51,51,51,0.06);
+  border: 1px solid var(--card-002);
+}
+.insight-card .num {
+  font-family: 'Caveat', cursive;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.insight-card.red .num { color: var(--red); }
+.insight-card.orange .num { color: var(--orange); }
+.insight-card .label { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.insight-card .desc { font-size: 13px; color: var(--grey); line-height: 1.5; }
+
+/* ============ USP SECTIONS ============ */
+.usp {
+  padding: 96px 0;
+}
+.usp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: center;
+}
+.usp-grid.reverse { grid-template-columns: 1.1fr 1fr; }
+.usp-grid.reverse .usp-text { order: 2; }
+.usp-text h2 { margin: 20px 0 20px; }
+.usp-text h2 .accent { color: var(--blue); }
+.usp-text .lede { margin-bottom: 28px; }
+.usp-points { list-style: none; padding: 0; }
+.usp-points li {
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  font-size: 16px;
+  display: flex;
+  gap: 12px;
+}
+.usp-points li::before {
+  content: '→';
+  color: var(--blue);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.usp-points li:last-child { border-bottom: 1px solid var(--border); }
+
+.usp-section-canvas { background: var(--canvas); }
+
+/* Mock: Smart Schedule heat map */
+.mock-large {
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 30px 60px -20px rgba(60,103,214,0.18);
+  border: 1px solid var(--blue-20);
+}
+.mock-large h4 { margin-bottom: 8px; }
+.mock-large .mock-sub { font-size: 14px; color: var(--grey); margin-bottom: 20px; }
+.mock-bignum {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+.mock-bignum.red { color: var(--red); }
+.mock-bignum-label { font-size: 13px; color: var(--grey); margin-bottom: 16px; }
+
+.mock-week {
+  display: grid;
+  grid-template-columns: 50px repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 16px;
+}
+.mock-week-cell {
+  height: 36px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+.mock-day-label { background: transparent; color: var(--grey); font-size: 11px; padding-left: 6px; justify-content: flex-start; }
+.mock-cell-empty { background: #f5f5f5; color: var(--grey-light); }
+.mock-cell-green { background: #ABE08C; color: #235A05; }
+.mock-cell-green-dark { background: #5FB930; color: #fff; }
+.mock-cell-red { background: #F5A2A2; color: #6B0808; }
+.mock-cell-red-dark { background: #EC5B5B; color: #fff; }
+
+/* Mock: Funnel */
+.mock-funnel { padding: 8px 0; }
+.funnel-step {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  background: var(--blue-10);
+}
+.funnel-step.warn { background: var(--orange-10); }
+.funnel-step.danger { background: var(--red-10); }
+.funnel-step-label { font-size: 14px; font-weight: 600; }
+.funnel-step-value { font-size: 20px; font-weight: 700; color: var(--blue-dk); }
+.funnel-step.warn .funnel-step-value { color: var(--orange); }
+.funnel-step.danger .funnel-step-value { color: var(--red); }
+.funnel-arrow { text-align: center; color: var(--grey-light); margin: 4px 0; font-size: 14px; }
+
+/* Mock: Realization */
+.mock-realization { text-align: center; padding: 8px 0; }
+.mock-real-big {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--blue-dk);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.mock-real-label {
+  font-size: 14px;
+  color: var(--grey);
+  margin-bottom: 24px;
+}
+.mock-real-secondary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.mock-real-card {
+  background: var(--canvas);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: left;
+}
+.mock-real-card .v { font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.mock-real-card .l { font-size: 12px; color: var(--grey); }
+
+/* ============ ALL MODULES ============ */
+.modules {
+  padding: 96px 0;
+  background: var(--canvas);
+}
+.modules-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+.modules-head h2 { margin: 20px 0 16px; }
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.module-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px;
+  border: 1px solid var(--card-002);
+  position: relative;
+}
+.module-card .module-num {
+  font-family: 'Caveat', cursive;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.module-card h4 { margin-bottom: 8px; }
+.module-card p { font-size: 14px; color: var(--grey); line-height: 1.5; }
+.module-card .module-job {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--blue-dk);
+  font-weight: 600;
+}
+
+/* ============ CASES ============ */
+.cases { padding: 96px 0; }
+.cases-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+.cases-head h2 { margin: 20px 0 16px; }
+.case-quote {
+  background: linear-gradient(135deg, var(--blue-10), var(--blue-20));
+  border-radius: 28px;
+  padding: 56px 64px;
+  position: relative;
+  overflow: hidden;
+}
+.case-quote::before {
+  content: '"';
+  position: absolute;
+  top: -40px; right: 40px;
+  font-size: 280px;
+  font-family: 'Caveat', cursive;
+  color: var(--blue);
+  opacity: 0.2;
+  line-height: 1;
+}
+.case-quote-text {
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 720px;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 28px;
+}
+.case-quote-text mark {
+  background: rgba(241,152,25,0.3);
+  padding: 0 6px;
+  border-radius: 4px;
+}
+.case-author { display: flex; align-items: center; gap: 16px; position: relative; z-index: 2; }
+.case-avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--blue-dk);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+.case-author-name { font-weight: 700; font-size: 16px; }
+.case-author-role { font-size: 14px; color: var(--grey); }
+
+/* ============ PRICING ============ */
+.pricing {
+  padding: 96px 0;
+  background: var(--canvas);
+}
+.pricing-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+.pricing-head h2 { margin: 20px 0 16px; }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.pricing-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  border: 1px solid var(--card-002);
+}
+.pricing-card.featured {
+  border-color: var(--blue);
+  position: relative;
+}
+.pricing-card.featured::before {
+  content: 'В тарифе PRO — бесплатно';
+  position: absolute;
+  top: -12px; left: 24px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pricing-card h4 { margin-bottom: 8px; }
+.pricing-card .price-desc { font-size: 14px; color: var(--grey); margin-bottom: 24px; }
+.pricing-card .price {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--blue-dk);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.pricing-card .price small { font-size: 16px; color: var(--grey); font-weight: 400; }
+.pricing-card .price-add { font-size: 14px; color: var(--grey); margin-bottom: 24px; }
+.pricing-card ul { list-style: none; padding: 0; }
+.pricing-card li {
+  padding: 8px 0;
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+}
+.pricing-card li::before {
+  content: '✓';
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* ============ CTA ============ */
+.cta-section { padding: 96px 0; }
+.cta-box {
+  background: var(--ink);
+  border-radius: 28px;
+  padding: 64px;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+.cta-box::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(63,171,255,0.4), transparent 70%);
+  border-radius: 50%;
+}
+.cta-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  position: relative;
+  z-index: 2;
+}
+.cta-text h2 { margin: 20px 0 20px; color: #fff; }
+.cta-text h2 .accent { color: var(--blue); }
+.cta-text .eyebrow { color: var(--blue); }
+.cta-text .eyebrow::before { background: var(--blue); }
+.cta-text .lede { color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+.cta-perks { display: flex; flex-wrap: wrap; gap: 8px; }
+.cta-perks span {
+  background: rgba(255,255,255,0.1);
+  padding: 8px 14px;
+  border-radius: 100px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+}
+
+.cta-form {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 32px;
+}
+.cta-form-field { margin-bottom: 16px; }
+.cta-form-field label {
+  display: block;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.cta-form-field input,
+.cta-form-field select {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #fff;
+}
+.cta-form-field input::placeholder { color: rgba(255,255,255,0.4); }
+.cta-form-field input:focus,
+.cta-form-field select:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+.cta-form .btn-primary {
+  width: 100%;
+  justify-content: center;
+  font-size: 17px;
+  padding: 18px;
+}
+.cta-form-meta {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+/* ============ FOOTER ============ */
+footer {
+  padding: 48px 0;
+  background: var(--canvas);
+  text-align: center;
+}
+.footer-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.footer-text { font-size: 14px; color: var(--grey); }
+.footer-contacts { font-size: 14px; color: var(--grey-light); }
+.footer-contacts a { color: var(--grey); text-decoration: none; }
+
+@media (max-width: 900px) {
+  h1 { font-size: 42px; }
+  h2 { font-size: 32px; }
+  .hero-grid, .usp-grid, .usp-grid.reverse, .cta-grid { grid-template-columns: 1fr; gap: 40px; }
+  .usp-grid.reverse .usp-text { order: 1; }
+  .insights-grid { grid-template-columns: 1fr 1fr; }
+  .modules-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .case-quote { padding: 40px 28px; }
+  .case-quote-text { font-size: 18px; }
+  .cta-box { padding: 40px 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="container header-inner">
+    <div class="logo">FIT<span>BASE</span> Analytics</div>
+    <a href="#cta" class="header-cta">Получить разбор</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Аналитика на базе вашего Fitbase</div>
+      <h1>Сколько вы <span class="accent">теряете денег</span><br>в своём фитнес-клубе?</h1>
+      <p class="lede">За 30 минут покажем на ваших данных: сколько лежит в скрытом долге перед клиентами, кто из клиентов уже уходит, какие тренировки в минус и где зависают лиды.</p>
+      <div class="hero-buttons">
+        <a href="#cta" class="btn btn-primary">Получить разбор моего клуба →</a>
+        <a href="#modules" class="btn btn-ghost">Посмотреть все модули</a>
+      </div>
+      <p class="hero-meta">Разбор за 30 минут · Бесплатно · На ваших данных</p>
+    </div>
+
+    <!-- Hero mock: smart schedule preview -->
+    <div class="hero-mock">
+      <div class="mock-header">
+        <div class="mock-title">Умное расписание · Студия Алёнушка</div>
+        <div class="mock-dots"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div></div>
+      </div>
+      <div class="mock-metric-grid">
+        <div class="mock-metric">
+          <div class="mock-metric-label">Расходы / месяц</div>
+          <div class="mock-metric-value">325 000 ₽</div>
+        </div>
+        <div class="mock-metric success">
+          <div class="mock-metric-label">Чистая прибыль</div>
+          <div class="mock-metric-value">+610 ₽</div>
+        </div>
+      </div>
+
+      <div style="font-size:13px;color:var(--grey);margin-bottom:8px;font-weight:600;">Карта прибыли расписания</div>
+      <div class="mock-schedule">
+        <div class="mock-sch-label">ПН</div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-red">−885</div>
+        <div class="mock-schedule-cell mock-sch-red">−678</div>
+        <div class="mock-schedule-cell mock-sch-red">−1.2К</div>
+        <div class="mock-schedule-cell mock-sch-green">+1.4К</div>
+        <div class="mock-schedule-cell mock-sch-green">+2.8К</div>
+        <div class="mock-schedule-cell mock-sch-green">+3.1К</div>
+        <div class="mock-schedule-cell mock-sch-green">+2.8К</div>
+
+        <div class="mock-sch-label">ВТ</div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-red">−1.3К</div>
+        <div class="mock-schedule-cell mock-sch-red">−871</div>
+        <div class="mock-schedule-cell mock-sch-green">+1.9К</div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-green">+2.0К</div>
+        <div class="mock-schedule-cell mock-sch-green">+2.9К</div>
+        <div class="mock-schedule-cell mock-sch-red">−1.0К</div>
+
+        <div class="mock-sch-label">СР</div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-red">−1.9К</div>
+        <div class="mock-schedule-cell mock-sch-red">−442</div>
+        <div class="mock-schedule-cell mock-sch-red">−972</div>
+        <div class="mock-schedule-cell mock-sch-green">+2.4К</div>
+        <div class="mock-schedule-cell mock-sch-red">−1.4К</div>
+        <div class="mock-schedule-cell mock-sch-green">+3.5К</div>
+        <div class="mock-schedule-cell mock-sch-green">+4.7К</div>
+
+        <div class="mock-sch-label">ЧТ</div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-red">−1.3К</div>
+        <div class="mock-schedule-cell mock-sch-red">−1.5К</div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-green">+1.9К</div>
+        <div class="mock-schedule-cell mock-sch-green">+1.8К</div>
+        <div class="mock-schedule-cell mock-sch-red">−1.5К</div>
+
+        <div class="mock-sch-label">ПТ</div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-green">+2.1К</div>
+        <div class="mock-schedule-cell mock-sch-red">−1.7К</div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-green">+2.2К</div>
+        <div class="mock-schedule-cell mock-sch-green">+2.4К</div>
+
+        <div class="mock-sch-label">СБ</div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-empty"></div>
+        <div class="mock-schedule-cell mock-sch-red">−2.4К</div>
+        <div class="mock-schedule-cell mock-sch-red">−1.8К</div>
+        <div class="mock-schedule-cell mock-sch-red">−1.8К</div>
+        <div class="mock-schedule-cell mock-sch-red">−924</div>
+      </div>
+      <div style="margin-top:16px;font-size:12px;color:var(--grey);line-height:1.5;">
+        🟢 Прибыльные слоты · 🔴 Слоты в минус · ⬜ Пустые
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 SHOCK INSIGHTS ============ -->
+<section class="insights">
+  <div class="container">
+    <div class="insights-header">
+      <div class="eyebrow">Первое впечатление</div>
+      <h2>Что вы увидите за первые 30 секунд</h2>
+      <p class="lede">Пять цифр, которых вы сейчас не знаете о своём клубе — но они уже стоят вам денег.</p>
+    </div>
+    <div class="insights-grid">
+      <div class="insight-card red">
+        <div class="num">8.5М</div>
+        <div class="label">скрытого долга перед клиентами</div>
+        <div class="desc">Деньги, которые лежат в кассе, но которые вы должны вернуть в виде услуг</div>
+      </div>
+      <div class="insight-card red">
+        <div class="num">111</div>
+        <div class="label">потерянных лидов</div>
+        <div class="desc">Заявок, до которых менеджеры не дозвонились — 2,5 млн ₽ упущенной выручки</div>
+      </div>
+      <div class="insight-card orange">
+        <div class="num">−12%</div>
+        <div class="label">клиентов за месяц</div>
+        <div class="desc">44.5% не продлевают абонемент. База сжимается, а вы не видите в моменте</div>
+      </div>
+      <div class="insight-card">
+        <div class="num">+30%</div>
+        <div class="label">прибыли только на цене</div>
+        <div class="desc">Какие абонементы убыточны и до какой цены их поднять для рентабельности</div>
+      </div>
+      <div class="insight-card">
+        <div class="num">x4</div>
+        <div class="label">мотивация звёзд</div>
+        <div class="desc">Сложные KPI тренеров считаются автоматически. Никаких Excel и перепроверок</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USP 1: Smart Schedule ============ -->
+<section class="usp">
+  <div class="container usp-grid">
+    <div class="usp-text">
+      <div class="eyebrow">Умное расписание</div>
+      <h2>Узнайте, какие тренировки делают вас <span class="accent">бедным</span></h2>
+      <p class="lede">Вводите расходы клуба — система раскрашивает расписание по прибыльности. Зелёные слоты приносят деньги, красные — забирают. Сразу видно, что закрывать, что поднимать в цене и куда вести трафик.</p>
+      <ul class="usp-points">
+        <li>Карта прибыли по 7 дням × 15 слотам</li>
+        <li>Рекомендация цены под каждый абонемент</li>
+        <li>Рекомендация тренера на тренировку в будни и выходные</li>
+        <li>Симулятор: «А что если снизить аренду на 50 000 ₽?»</li>
+      </ul>
+    </div>
+
+    <div class="mock-large">
+      <h4>Рекомендация цены</h4>
+      <div class="mock-sub">Текущая vs Рекомендуемая стоимость абонемента</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--green-10);border-radius:12px;">
+          <div>
+            <div style="font-size:14px;font-weight:600;">Абонемент 1/8</div>
+            <div style="font-size:12px;color:var(--grey);">Рентабельность +6 764 ₽</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:16px;font-weight:700;color:var(--green);">5 487 ₽</div>
+            <div style="font-size:12px;color:var(--grey);text-decoration:line-through;">5 800 ₽</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--red-10);border-radius:12px;">
+          <div>
+            <div style="font-size:14px;font-weight:600;">Абонемент 12/144</div>
+            <div style="font-size:12px;color:var(--grey);">Рентабельность −4 219 ₽</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:16px;font-weight:700;color:var(--blue-dk);">99 209 ₽</div>
+            <div style="font-size:12px;color:var(--grey);text-decoration:line-through;">92 000 ₽</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--red-10);border-radius:12px;">
+          <div>
+            <div style="font-size:14px;font-weight:600;">Абонемент 6/48</div>
+            <div style="font-size:12px;color:var(--grey);">Рентабельность −4 269 ₽</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:16px;font-weight:700;color:var(--blue-dk);">43 907 ₽</div>
+            <div style="font-size:12px;color:var(--grey);text-decoration:line-through;">41 250 ₽</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--grey);">
+        <span class="caveat" style="font-size:22px;color:var(--blue);">+5.57%</span> к среднему чеку даёт <span class="caveat" style="font-size:22px;color:var(--green);">+15.06%</span> к прибыли
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USP 2: Realization ============ -->
+<section class="usp usp-section-canvas">
+  <div class="container usp-grid reverse">
+    <div class="mock-large mock-realization">
+      <h4 style="text-align:left;margin-bottom:4px;">Реализация абонементов</h4>
+      <div class="mock-sub" style="text-align:left;">Долг клуба перед клиентами в виде услуг</div>
+      <div class="mock-real-big">8 560 496 ₽</div>
+      <div class="mock-real-label">Деньги, которые вы должны вернуть в виде тренировок</div>
+      <div class="mock-real-secondary">
+        <div class="mock-real-card">
+          <div class="v">24 596</div>
+          <div class="l">Осталось тренировок</div>
+        </div>
+        <div class="mock-real-card">
+          <div class="v">1 250 366 ₽</div>
+          <div class="l">Реализовано в месяц</div>
+        </div>
+      </div>
+      <div style="margin-top:20px;padding:16px;background:var(--orange-10);border-radius:12px;text-align:left;">
+        <div style="font-size:13px;font-weight:700;color:var(--orange);margin-bottom:4px;">⚠ Хватит на 6.8 месяцев работы</div>
+        <div style="font-size:12px;color:var(--grey);">Если вы прямо сейчас перестанете продавать абонементы, услуги нужно оказывать ещё больше полугода</div>
+      </div>
+    </div>
+
+    <div class="usp-text">
+      <div class="eyebrow">Реализация vs Касса</div>
+      <h2>Деньги в кассе — это <span class="accent">не ваша прибыль</span></h2>
+      <p class="lede">Клиент купил годовой абонемент — деньги пришли. Но это не выручка месяца, это долг на 12 месяцев вперёд. Если тратите эти деньги как свои — рискуете кассовым разрывом. Реализация показывает, сколько вы заработали по факту.</p>
+      <ul class="usp-points">
+        <li>Сумма долга перед клиентами в моменте</li>
+        <li>Реализация по дням недели — где провал расписания</li>
+        <li>Сгорания: деньги, которые остались у клуба (но клиент ушёл недовольным)</li>
+        <li>Сравнение «Месяц / Полгода / Год» для каждой метрики</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USP 3: Funnel ============ -->
+<section class="usp">
+  <div class="container usp-grid">
+    <div class="usp-text">
+      <div class="eyebrow">Воронка лидов</div>
+      <h2>Сколько вы теряете, потому что <span class="accent">никто не позвонил</span></h2>
+      <p class="lede">Один экран показывает: сколько заявок пришло, сколько менеджеры обработали, сколько зависли в «дозвониться» неделями. Готовый аргумент для разговора с РОПом и собственником.</p>
+      <ul class="usp-points">
+        <li>Сколько лидов окончательно потеряны в каждом статусе</li>
+        <li>Среднее время в статусе — где зависают и почему</li>
+        <li>Тепловая карта поступления заявок (день × час)</li>
+        <li>Распределение по менеджерам — кто ведёт, кто проваливает</li>
+      </ul>
+    </div>
+
+    <div class="mock-large">
+      <h4>Воронка за период</h4>
+      <div class="mock-sub">Куда ушли 777 новых лидов</div>
+      <div class="mock-funnel">
+        <div class="funnel-step">
+          <div class="funnel-step-label">Новых заявок</div>
+          <div class="funnel-step-value">777</div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-step warn">
+          <div class="funnel-step-label">В работе у менеджера</div>
+          <div class="funnel-step-value">182</div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-step danger">
+          <div class="funnel-step-label">⚠ Не дозвонились (потеряны)</div>
+          <div class="funnel-step-value">111</div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-step warn">
+          <div class="funnel-step-label">Были на пробном, не дожаты</div>
+          <div class="funnel-step-value">104</div>
+        </div>
+        <div class="funnel-arrow">↓</div>
+        <div class="funnel-step" style="background:var(--green-10);">
+          <div class="funnel-step-label">✓ Купили</div>
+          <div class="funnel-step-value" style="color:var(--green);">51</div>
+        </div>
+      </div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--grey);">
+        <strong style="color:var(--red);">215 лидов потеряны</strong> при среднем чеке 21 700 ₽ = <strong>~4.6 млн ₽</strong> упущенной выручки
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USP 4: Client Base ============ -->
+<section class="usp usp-section-canvas">
+  <div class="container usp-grid reverse">
+    <div class="mock-large">
+      <h4>Динамика клиентской базы</h4>
+      <div class="mock-sub">За последние 3 месяца</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+        <div class="mock-metric" style="background:var(--canvas);">
+          <div class="mock-metric-label">Активные сейчас</div>
+          <div class="mock-metric-value">253</div>
+        </div>
+        <div class="mock-metric danger" style="background:var(--red-10);">
+          <div class="mock-metric-label">Динамика</div>
+          <div class="mock-metric-value">−35 (−12%)</div>
+        </div>
+      </div>
+      <div style="background:var(--red-10);border-radius:12px;padding:20px;margin-bottom:16px;">
+        <div style="font-size:42px;font-weight:700;color:var(--red);">44.5%</div>
+        <div style="font-size:14px;color:var(--ink);font-weight:600;margin-top:4px;">не продлили абонемент в течение 30 дней</div>
+        <div style="font-size:12px;color:var(--grey);margin-top:8px;">«Дырявое ведро», в которое вы льёте новый трафик</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="mock-metric"><div class="mock-metric-label">LTV взрослые</div><div class="mock-metric-value">39 803 ₽</div></div>
+        <div class="mock-metric"><div class="mock-metric-label">Срок жизни</div><div class="mock-metric-value">11 мес</div></div>
+      </div>
+    </div>
+
+    <div class="usp-text">
+      <div class="eyebrow">Кто засыпает</div>
+      <h2>Возвращайте клиентов <span class="accent">до того</span> как они уйдут</h2>
+      <p class="lede">База сжимается тихо. Сначала пропускают одну тренировку, потом две, потом не приходят месяц — а вы узнаёте об этом, когда уже поздно. Аналитика показывает риск оттока заранее.</p>
+      <ul class="usp-points">
+        <li>Сегментация базы: золотые / нормальные / спящие / неактивные</li>
+        <li>Перетекание между сегментами по месяцам</li>
+        <li>Рейтинг тренировок по доходимости — кто реально удерживает</li>
+        <li>Возрастные и гендерные срезы LTV</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USP 5: Salaries ============ -->
+<section class="usp">
+  <div class="container usp-grid">
+    <div class="usp-text">
+      <div class="eyebrow">Зарплаты тренеров</div>
+      <h2>Сложные KPI считаются <span class="accent">сами</span>. Без Excel и споров</h2>
+      <p class="lede">Базовая ставка + грейд-множитель + мотивация за конверсию пробных + бонус за грейд + замены. Раньше — час на тренера в Excel с перепроверкой. Теперь — одна кнопка «Выгрузить».</p>
+      <ul class="usp-points">
+        <li>Грейды и множители для каждого тренера</li>
+        <li>Мотивация за конверсию пробных в покупку</li>
+        <li>Двусторонний учёт замен: кто подменял, кого заменяли</li>
+        <li>План продлений на тренера, корректировки бухгалтером</li>
+      </ul>
+    </div>
+
+    <div class="mock-large">
+      <h4>ЗП за февраль</h4>
+      <div class="mock-sub">Топ-3 тренера по выручке</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="background:var(--canvas);border-radius:14px;padding:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+            <div style="font-weight:700;">Анна П.</div>
+            <div style="font-size:22px;font-weight:700;color:var(--blue-dk);">56 820 ₽</div>
+          </div>
+          <div style="display:flex;gap:16px;font-size:12px;color:var(--grey);">
+            <span>65 групп · 9 персон</span>
+            <span style="color:var(--green);">Грейд +0 ₽</span>
+            <span>Мотивация 800 ₽</span>
+          </div>
+        </div>
+        <div style="background:var(--canvas);border-radius:14px;padding:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+            <div style="font-weight:700;">Иван К.</div>
+            <div style="font-size:22px;font-weight:700;color:var(--blue-dk);">52 180 ₽</div>
+          </div>
+          <div style="display:flex;gap:16px;font-size:12px;color:var(--grey);">
+            <span>65 групп · 3 персон</span>
+            <span style="color:var(--grey);">Грейд +0 ₽</span>
+            <span>Мотивация 1 000 ₽</span>
+          </div>
+        </div>
+        <div style="background:linear-gradient(90deg, var(--green-10), transparent);border-radius:14px;padding:16px;border-left:3px solid var(--green);">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+            <div style="font-weight:700;">Елена С. <span style="font-size:11px;font-weight:600;color:var(--green);background:var(--green-10);padding:2px 8px;border-radius:8px;margin-left:6px;">⭐ Звезда</span></div>
+            <div style="font-size:22px;font-weight:700;color:var(--blue-dk);">40 740 ₽</div>
+          </div>
+          <div style="display:flex;gap:16px;font-size:12px;color:var(--grey);">
+            <span>57 групп · 1 персона</span>
+            <span style="color:var(--green);font-weight:700;">+9 240 ₽ грейд</span>
+            <span style="color:var(--green);">Конверсия 64.7%</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--grey);">
+        Звёздный тренер с высокой конверсией пробных получает <strong style="color:var(--green);">в 4 раза больше</strong> мотивации
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALL 9 MODULES ============ -->
+<section class="modules" id="modules">
+  <div class="container">
+    <div class="modules-head">
+      <div class="eyebrow">Полный набор</div>
+      <h2>9 готовых модулей. Выбираете нужные.</h2>
+      <p class="lede">Каждый модуль — отдельный дашборд с собственной механикой. Подключается за 2 недели вместе с вашей лицензией Fitbase.</p>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="module-num">01</div>
+        <h4>Выручка</h4>
+        <p>Все деньги клуба в одном экране. Структура, возвраты по причинам, план/факт, прогноз.</p>
+        <div class="module-job">Для всех типов</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">02</div>
+        <h4>Реализация абонементов</h4>
+        <p>Долг клуба перед клиентами. Сколько денег вы должны вернуть в виде услуг.</p>
+        <div class="module-job">Для студий</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">03</div>
+        <h4>Тренеры</h4>
+        <p>Индекс групповых, конверсия пробных, замены, рейтинг по выручке.</p>
+        <div class="module-job">Для клубов и студий</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">04</div>
+        <h4>Умное расписание ⭐</h4>
+        <p>Карта прибыльных и убыточных слотов + рекомендация цены под каждый абонемент.</p>
+        <div class="module-job">Главный модуль для студий</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">05</div>
+        <h4>Аналитика маркетинга</h4>
+        <p>Бюджет → лиды → продажи. ROMI по каналам, тепловая карта поступления заявок.</p>
+        <div class="module-job">Для сетей и клубов</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">06</div>
+        <h4>Воронка</h4>
+        <p>Где зависают лиды. Сколько потеряно в каждом статусе. Время реакции менеджеров.</p>
+        <div class="module-job">Для бизнеса с РОП</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">07</div>
+        <h4>Отдел продаж</h4>
+        <p>Тайминги работы, рейтинг менеджеров, инструмент по продлению заканчивающихся абонементов.</p>
+        <div class="module-job">Для клубов</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">08</div>
+        <h4>Зарплаты тренеров</h4>
+        <p>Сложные KPI без Excel. Грейды, мотивация за конверсию, замены, корректировки.</p>
+        <div class="module-job">Для студий и клубов</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">09</div>
+        <h4>Клиентская база</h4>
+        <p>Сегментация золотые/спящие/неактивные. LTV, отток, доля не продливших.</p>
+        <div class="module-job">Для крупных игроков</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE ============ -->
+<section class="cases">
+  <div class="container">
+    <div class="cases-head">
+      <div class="eyebrow">Кейс</div>
+      <h2>Студии, которые уже работают на этих модулях</h2>
+    </div>
+    <div class="case-quote">
+      <div class="case-quote-text">
+        До этого мы считали зарплату тренеров в Excel — <mark>30–60 минут вручную каждый месяц</mark>. Тренеры не доверяли цифрам, я сама не была уверена. Сейчас система считает сама: грейды, конверсии пробных, замены. Я просто нажимаю «Выгрузить».
+      </div>
+      <div class="case-author">
+        <div class="case-avatar">КА</div>
+        <div>
+          <div class="case-author-name">Каталина Алексеева</div>
+          <div class="case-author-role">Студия пилатеса и реабилитации, Гатчина</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing">
+  <div class="container">
+    <div class="pricing-head">
+      <div class="eyebrow">Стоимость</div>
+      <h2>Простая подписка. Подключение за 2 недели.</h2>
+      <p class="lede">Один модуль из 9 уже включён в тариф PRO. Дополнительные модули — фиксированная цена за подключение + ежемесячная подписка на сопровождение.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card featured">
+        <h4>Тариф PRO + 1 модуль</h4>
+        <p class="price-desc">Выбираете любой из 9 модулей</p>
+        <div class="price">В составе тарифа</div>
+        <div class="price-add">Уже у клиентов PRO</div>
+        <ul>
+          <li>Один модуль на выбор</li>
+          <li>Подключение и настройка за 2 недели</li>
+          <li>Сопровождение Fitbase Lab</li>
+          <li>AI-помощник по дашбордам</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <h4>Дополнительные модули</h4>
+        <p class="price-desc">Любой следующий модуль</p>
+        <div class="price">25 000 ₽ <small>единоразово</small></div>
+        <div class="price-add">+ 5 000 ₽/мес за сопровождение</div>
+        <ul>
+          <li>Подключение и сборка под ваш клуб</li>
+          <li>Доработка под бизнес-процессы</li>
+          <li>Обратная связь и корректировки</li>
+          <li>Доступ через bi.fitbase.io</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA + FORM ============ -->
+<section class="cta-section" id="cta">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-grid">
+        <div class="cta-text">
+          <div class="eyebrow">Бесплатный разбор</div>
+          <h2>Покажем дыры вашего клуба <span class="accent">на ваших данных</span></h2>
+          <p class="lede">Оставьте контакт — финансовый аналитик Fitbase подключит дашборды к вашей лицензии и за 30 минут покажет: сколько денег вы должны клиентам, где зависают лиды, какие тренировки убыточны и какие тренеры реально продают.</p>
+          <div class="cta-perks">
+            <span>30 минут</span>
+            <span>Бесплатно</span>
+            <span>На ваших данных</span>
+            <span>Без обязательств</span>
+          </div>
+        </div>
+        <form class="cta-form" onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся в течение рабочего дня.');">
+          <div class="cta-form-field">
+            <label>Имя</label>
+            <input type="text" placeholder="Как к вам обращаться" required>
+          </div>
+          <div class="cta-form-field">
+            <label>Телефон</label>
+            <input type="tel" placeholder="+7 ___ ___-__-__" required>
+          </div>
+          <div class="cta-form-field">
+            <label>Клуб / студия</label>
+            <input type="text" placeholder="Название и город" required>
+          </div>
+          <div class="cta-form-field">
+            <label>Сколько активных клиентов</label>
+            <select required>
+              <option value="">Выберите...</option>
+              <option>До 200</option>
+              <option>200–500</option>
+              <option>500–1 500</option>
+              <option>Более 1 500</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Получить разбор моего клуба →</button>
+          <div class="cta-form-meta">
+            Нажимая кнопку, вы соглашаетесь<br>с обработкой персональных данных
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container footer-inner">
+    <div class="logo">FIT<span style="color:var(--blue);">BASE</span> Analytics</div>
+    <div class="footer-text">© 2020–2026 Fitbase · CRM для фитнес-клубов и студий</div>
+    <div class="footer-contacts">
+      <a href="tel:88005553535">8 800 555-35-35</a> · <a href="mailto:hello@fitbase.io">hello@fitbase.io</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
