@@ -404,28 +404,31 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
 .slide-summary h2 { margin-bottom: 48px; max-width: 1000px; }
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
   max-width: 1400px;
   width: 100%;
 }
 .summary-card {
   background: #fff;
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 32px 24px;
+  border-radius: 16px;
+  padding: 22px 22px 20px;
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 .summary-card .job-num {
   font-family: 'Caveat', cursive;
-  font-size: 48px;
+  font-size: 36px;
   color: var(--blue);
   line-height: 1;
-  margin-bottom: 8px;
+  margin-bottom: 2px;
 }
-.summary-card h3 { margin-bottom: 8px; font-size: 18px; }
-.summary-card .module { font-size: 13px; color: var(--blue-dk); font-weight: 600; margin-bottom: 12px; }
-.summary-card p { font-size: 13px; color: var(--grey); line-height: 1.5; }
+.summary-card h3 { font-size: 17px; margin-bottom: 2px; }
+.summary-card p { font-size: 13px; color: var(--grey); line-height: 1.45; }
+.summary-card .target { font-size: 12px; color: var(--blue-dk); font-weight: 600; margin-top: auto; padding-top: 10px; }
 
 /* ============ PRICING ============ */
 .slide-pricing {
@@ -627,8 +630,8 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   <section class="slide slide-cover active">
     <div>
       <div class="logo">FIT<span>BASE</span> Analytics</div>
-      <h1>9 дашбордов, которые показывают<br><span class="accent">сколько вы теряете</span> в фитнес-клубе</h1>
-      <p class="lede">Не отчёты в Excel. Аналитические модули с готовыми инсайтами прямо в Fitbase: видите скрытый долг, ушедших клиентов, убыточные тренировки и где зависают лиды — за минуты, не часы.</p>
+      <h1>9 дашбордов, которые показывают<br><span class="accent">сколько вы теряете</span> в фитнес-бизнесе</h1>
+      <p class="lede">Аналитические модули с готовыми инсайтами: видите долги по реализации, ушедших клиентов, убыточные тренировки и где теряются лиды, а также считаете зарплату за считанные минуты.</p>
       <p class="meta">Аналитика на базе bi.fitbase.io · 9 модулей · Подключение за 2 недели</p>
     </div>
   </section>
@@ -1159,34 +1162,64 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
     </div>
   </section>
 
-  <!-- ============ SLIDE 10: SUMMARY ============ -->
+  <!-- ============ SLIDE 10: SUMMARY (9 MODULES) ============ -->
   <section class="slide slide-summary">
-    <div class="eyebrow">Главное</div>
-    <h2>4 модуля прямо закрывают <span class="accent">4 главные боли</span> фитнес-бизнеса</h2>
+    <div class="eyebrow">Итог</div>
+    <h2>9 модулей. Каждый закрывает <span class="accent">свою задачу</span>.</h2>
     <div class="summary-grid">
       <div class="summary-card">
         <div class="job-num">01</div>
-        <h3>Не быть узким местом</h3>
-        <div class="module">Модуль «Воронка»</div>
-        <p>РОП и владелец видят провалы в коммуникации с лидами — без ручной проверки каждого статуса</p>
+        <h3>Выручка</h3>
+        <p>Все деньги в одном экране: план/факт, прогноз, причины возвратов</p>
+        <div class="target">Для всех типов</div>
       </div>
       <div class="summary-card">
         <div class="job-num">02</div>
-        <h3>Видеть реальные деньги</h3>
-        <div class="module">«Реализация» + «Умное расписание»</div>
-        <p>Скрытый долг перед клиентами + карта прибыли по слотам расписания. Касса ≠ прибыль</p>
+        <h3>Реализация абонементов</h3>
+        <p>Скрытый долг перед клиентами и сколько денег вы должны вернуть услугами</p>
+        <div class="target">Студии · сети студий</div>
       </div>
       <div class="summary-card">
         <div class="job-num">03</div>
-        <h3>Видеть кто засыпает</h3>
-        <div class="module">«Аналитика клиентской базы»</div>
-        <p>44.5% не продлевают — но видно заранее, кого ещё можно вернуть</p>
+        <h3>Тренеры</h3>
+        <p>Конверсия пробных, индексы загрузки, кто из тренеров реально продаёт</p>
+        <div class="target">Студии · клубы</div>
       </div>
       <div class="summary-card">
         <div class="job-num">04</div>
-        <h3>Зарплата без Excel</h3>
-        <div class="module">«Зарплаты тренеров»</div>
-        <p>Грейды, мотивация за конверсию, замены — всё автоматически</p>
+        <h3>Умное расписание</h3>
+        <p>Карта прибыли по слотам + рекомендация цены и тренера под тренировку</p>
+        <div class="target">Студии · франшизы</div>
+      </div>
+      <div class="summary-card">
+        <div class="job-num">05</div>
+        <h3>Маркетинг</h3>
+        <p>Полная воронка от бюджета до выручки. ROMI по каналам и кампаниям</p>
+        <div class="target">Сети · клубы с бюджетом</div>
+      </div>
+      <div class="summary-card">
+        <div class="job-num">06</div>
+        <h3>Воронка лидов</h3>
+        <p>Где зависают заявки и сколько денег теряется в каждом статусе</p>
+        <div class="target">Бизнес с РОП</div>
+      </div>
+      <div class="summary-card">
+        <div class="job-num">07</div>
+        <h3>Отдел продаж</h3>
+        <p>Тайминги, рейтинг менеджеров, продление заканчивающихся абонементов</p>
+        <div class="target">Клубы · сети</div>
+      </div>
+      <div class="summary-card">
+        <div class="job-num">08</div>
+        <h3>Зарплаты тренеров</h3>
+        <p>Грейды × мотивация × замены — сложные KPI считаются автоматически</p>
+        <div class="target">Студии · клубы</div>
+      </div>
+      <div class="summary-card">
+        <div class="job-num">09</div>
+        <h3>Клиентская база</h3>
+        <p>Сегменты, LTV, динамика, кто «засыпает» — успеть вернуть до оттока</p>
+        <div class="target">Крупные клубы и сети</div>
       </div>
     </div>
   </section>
@@ -1226,9 +1259,9 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   <section class="slide slide-cta">
     <div>
       <div class="eyebrow">Бесплатный разбор</div>
-      <h2>Покажем дыры вашего клуба <span class="accent">на ваших данных</span></h2>
+      <h2>Покажем дыры вашего бизнеса <span class="accent">на ваших данных</span></h2>
       <p class="lede">Финансовый аналитик Fitbase подключит дашборды к вашей лицензии и за 30 минут покажет: сколько денег вы должны клиентам, где зависают лиды, какие тренировки убыточны и какие тренеры реально продают.</p>
-      <a href="https://fitbasespb-tech.github.io/fitbase-analytics-landing/#cta" class="cta-button">Получить разбор моего клуба →</a>
+      <a href="https://fitbasespb-tech.github.io/fitbase-analytics-landing/#cta" class="cta-button">Получить разбор моего бизнеса →</a>
       <div class="cta-perks">
         <span>30 минут</span>
         <span>Бесплатно</span>
