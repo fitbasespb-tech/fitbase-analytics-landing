@@ -119,21 +119,31 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
 }
 .module-inner {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 56px;
   width: 100%;
   max-width: 1700px;
-  height: 100%;
-  align-items: center;
+  max-height: 92vh;
+  align-items: stretch;
 }
 .module-screen {
   position: relative;
   filter: drop-shadow(0 30px 60px rgba(60,103,214,0.18));
+  display: flex;
+  flex-direction: column;
 }
 .module-screen .mock {
   border: 1px solid var(--border);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
-.module-text { display: flex; flex-direction: column; gap: 24px; }
+.module-text {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  justify-content: center;
+}
 .module-text h2 .accent { color: var(--blue); }
 .module-text .lede { font-size: clamp(15px, 1.1vw, 18px); }
 
@@ -223,9 +233,6 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
 .mock-kpi.blue { background: var(--blue-10); }
 .mock-kpi-label { font-size: 11px; color: var(--grey); margin-bottom: 4px; font-weight: 500; }
 .mock-kpi-val { font-size: 20px; font-weight: 700; color: var(--blue-dk); letter-spacing: -0.01em; }
-.mock-kpi.green .mock-kpi-val { color: var(--green); }
-.mock-kpi.red .mock-kpi-val { color: var(--red); }
-.mock-kpi.orange .mock-kpi-val { color: var(--orange); }
 .mock-kpi-delta { font-size: 11px; margin-top: 2px; }
 .mock-kpi-delta.up { color: var(--green); }
 .mock-kpi-delta.down { color: var(--red); }
@@ -299,8 +306,6 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
 .mock-row-meta { font-size: 11px; color: var(--grey); margin-top: 2px; }
 .mock-row-right { text-align: right; }
 .mock-row-val { font-size: 15px; font-weight: 700; color: var(--blue-dk); }
-.mock-row-val.green { color: var(--green); }
-.mock-row-val.red { color: var(--red); }
 .mock-row-val s { color: var(--grey-light); font-weight: 400; font-size: 11px; display: block; margin-top: 2px; }
 
 /* Schedule heatmap */
@@ -368,9 +373,6 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
 .mock-fstep.success { background: var(--green-10); }
 .mock-fstep-label { font-size: 13px; font-weight: 600; color: var(--ink); }
 .mock-fstep-val { font-size: 18px; font-weight: 700; color: var(--blue-dk); }
-.mock-fstep.warn .mock-fstep-val { color: var(--orange); }
-.mock-fstep.danger .mock-fstep-val { color: var(--red); }
-.mock-fstep.success .mock-fstep-val { color: var(--green); }
 .mock-farrow { text-align: center; color: var(--grey-light); font-size: 12px; }
 
 .mock-bignum {
@@ -381,9 +383,6 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   color: var(--blue-dk);
   margin-bottom: 6px;
 }
-.mock-bignum.red { color: var(--red); }
-.mock-bignum.green { color: var(--green); }
-.mock-bignum.orange { color: var(--orange); }
 .mock-bigsub { font-size: 13px; color: var(--grey); margin-bottom: 16px; }
 
 .mock-warn {
@@ -880,10 +879,10 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
       </div>
       <div class="module-text">
         <div>
-          <div class="eyebrow">Модуль 4 · Умное расписание <span style="color:var(--orange);">⭐ ТОП</span></div>
-          <h2>Какие тренировки делают вас <span class="accent-red">бедным</span></h2>
+          <div class="eyebrow">Модуль 4 · Умное расписание <span style="color:var(--blue);">⭐ ТОП</span></div>
+          <h2>Где расписание <span class="accent">зарабатывает</span>, а где <span class="accent">теряет</span></h2>
         </div>
-        <p class="lede">Вводите расходы — система раскрашивает расписание по прибыльности. Зелёные слоты приносят деньги, красные — забирают. Сразу видно что закрывать, что поднимать в цене, куда вести трафик.</p>
+        <p class="lede">Вводите расходы — система раскрашивает расписание по прибыльности каждого слота. Сразу видно где можно поднять цену, добавить группу или закрыть невостребованное окно.</p>
         <div class="module-shock orange">
           <div class="module-shock-num">+610 ₽</div>
           <div class="module-shock-label">Чистая прибыль в месяц при расходах 325 000 ₽ — на грани</div>
