@@ -205,8 +205,9 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   width: 100%;
   background: #fff;
   border-radius: 20px;
-  padding: 28px;
+  padding: 24px 26px;
   position: relative;
+  overflow: hidden;
 }
 .mock-head {
   display: flex;
@@ -907,14 +908,14 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
       <div class="module-screen">
         <div class="mock">
           <div class="mock-head">
-            <div><div class="mock-head-title">Аналитика отдела маркетинга</div><div class="mock-head-sub">Январь–Февраль 2026 · 2 клуба</div></div>
+            <div><div class="mock-head-title">Аналитика отдела маркетинга</div><div class="mock-head-sub">Январь–Февраль 2026 · 2 локации</div></div>
             <div class="mock-dots"><span></span><span></span><span></span></div>
           </div>
           <div style="text-align:center;padding:8px 0;margin-bottom:14px;">
             <div class="mock-bignum green">786%</div>
             <div class="mock-bigsub">ROMI: 193 400 ₽ → 1 521 185 ₽ выручки</div>
           </div>
-          <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;">Сравнение клубов по конверсии</div>
+          <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;">Сравнение локаций по конверсии</div>
           <div class="mock-rows" style="margin-bottom:14px;">
             <div class="mock-row green">
               <div><div class="mock-row-label">Город 2 — 116 300 ₽ бюджета</div><div class="mock-row-meta">285 заявок → 35 покупок</div></div>
@@ -925,17 +926,25 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
               <div class="mock-row-right"><div class="mock-row-val red">8.89%</div><div class="mock-row-meta">434 185 ₽</div></div>
             </div>
           </div>
-          <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:8px;">Эффективность каналов (CAC, ₽)</div>
-          <div style="display:flex;gap:14px;align-items:flex-end;height:80px;padding:0 20px;">
-            <div style="flex:1;text-align:center;">
-              <div style="height:62px;background:var(--blue-dk);border-radius:6px 6px 0 0;margin-bottom:6px;"></div>
-              <div style="font-size:11px;font-weight:600;">Direct</div>
-              <div style="font-size:10px;color:var(--grey);">25.5К</div>
+          <div style="font-size:12px;font-weight:600;color:var(--grey);margin-bottom:10px;">Эффективность каналов (CAC, ₽)</div>
+          <div style="display:flex;gap:20px;padding:0 24px;">
+            <div style="flex:1;">
+              <div style="display:flex;align-items:flex-end;height:70px;">
+                <div style="width:100%;height:70px;background:var(--blue-dk);border-radius:8px 8px 0 0;"></div>
+              </div>
+              <div style="border-top:2px solid var(--border);padding-top:8px;text-align:center;">
+                <div style="font-size:12px;font-weight:700;color:var(--ink);">Direct</div>
+                <div style="font-size:11px;color:var(--grey);">25 500 ₽</div>
+              </div>
             </div>
-            <div style="flex:1;text-align:center;">
-              <div style="height:50px;background:var(--blue);border-radius:6px 6px 0 0;margin-bottom:6px;"></div>
-              <div style="font-size:11px;font-weight:600;">VK</div>
-              <div style="font-size:10px;color:var(--green);">20.0К ↓</div>
+            <div style="flex:1;">
+              <div style="display:flex;align-items:flex-end;height:70px;">
+                <div style="width:100%;height:55px;background:var(--blue);border-radius:8px 8px 0 0;"></div>
+              </div>
+              <div style="border-top:2px solid var(--border);padding-top:8px;text-align:center;">
+                <div style="font-size:12px;font-weight:700;color:var(--ink);">VK</div>
+                <div style="font-size:11px;color:var(--green);font-weight:600;">20 000 ₽ ↓ дешевле</div>
+              </div>
             </div>
           </div>
         </div>
