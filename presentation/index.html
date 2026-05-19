@@ -668,6 +668,12 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
 }
 .deck.show-hint .deck-hint { opacity: 1; }
 
+/* Clean mode — для рендера PDF */
+body.clean-mode .deck-nav,
+body.clean-mode .deck-progress,
+body.clean-mode .deck-hint { display: none !important; }
+body.clean-mode .slide { transition: none !important; }
+
 @media (max-width: 1100px) {
   .module-inner { grid-template-columns: 1fr; gap: 24px; }
   .summary-grid { grid-template-columns: 1fr 1fr; }
@@ -1434,10 +1440,15 @@ document.addEventListener('touchend', (e) => {
   else goTo(currentSlide - 1);
 }, { passive: true });
 
-// Deep-link from hash
-const initial = parseInt(location.hash.replace('#', ''), 10);
-if (initial && initial >= 1 && initial <= total) {
-  goTo(initial - 1);
+// Clean mode for PDF generation: hide nav, progress, hint
+if (location.search.indexOf('clean') !== -1 || location.hash.indexOf('clean') !== -1) {
+  document.body.classList.add('clean-mode');
+}
+
+// Deep-link from hash (supports "#5" and "#5&clean")
+const hashNum = parseInt((location.hash.match(/\d+/) || [])[0], 10);
+if (hashNum && hashNum >= 1 && hashNum <= total) {
+  goTo(hashNum - 1);
 } else {
   goTo(0);
 }
