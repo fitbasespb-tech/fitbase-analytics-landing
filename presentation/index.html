@@ -673,6 +673,27 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
   .summary-grid { grid-template-columns: 1fr 1fr; }
   .pricing-grid { grid-template-columns: 1fr; }
 }
+
+/* ============ PRINT (для генерации PDF) ============ */
+@media print {
+  html, body { height: auto; overflow: visible; background: #fff; }
+  .deck { height: auto; overflow: visible; }
+  .slide {
+    position: relative !important;
+    inset: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    width: 1920px;
+    height: 1080px;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide:last-child { page-break-after: avoid; break-after: avoid; }
+  .deck-nav, .deck-progress, .deck-hint { display: none !important; }
+  @page { size: 1920px 1080px; margin: 0; }
+  .slide-cta::before, .cta-tg-card:hover, .cta-phone:hover, .btn-primary:hover { transform: none; }
+}
 </style>
 </head>
 <body>
