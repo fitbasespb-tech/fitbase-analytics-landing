@@ -516,37 +516,91 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
 .slide-cta .lede { color: rgba(255,255,255,0.7); max-width: 720px; margin: 0 auto 40px; position: relative; z-index: 2; }
 .slide-cta .eyebrow { color: var(--blue); }
 .slide-cta .eyebrow::before { background: var(--blue); }
-.cta-button {
-  display: inline-flex;
+.cta-contacts {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 28px;
+}
+.cta-tg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 720px;
+  width: 100%;
+}
+.cta-tg-card {
   background: var(--blue);
   color: #fff;
-  padding: 22px 40px;
-  border-radius: 16px;
-  font-family: inherit;
-  font-size: 20px;
-  font-weight: 600;
+  padding: 22px 28px;
+  border-radius: 18px;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(63,171,255,0.4);
-  position: relative;
-  z-index: 2;
-  margin-bottom: 20px;
-}
-.cta-perks {
   display: flex;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(63,171,255,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cta-tg-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(63,171,255,0.55); }
+.cta-tg-card .cta-tg-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500;
+}
+.cta-tg-card .cta-tg-handle {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cta-tg-card .cta-tg-handle::before {
+  content: '';
+  width: 28px; height: 28px;
+  background: #fff;
+  border-radius: 50%;
+  display: inline-block;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233FABFF'><path d='M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z'/></svg>") center / contain no-repeat, linear-gradient(135deg, #229ED9, #1B82B0);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z'/></svg>") center / contain no-repeat;
+}
+.cta-phone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 28px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 100px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background 0.2s;
+}
+.cta-phone:hover { background: rgba(255,255,255,0.14); }
+.cta-phone::before {
+  content: '✆';
+  font-size: 24px;
+  color: var(--blue);
+}
+.cta-perks-bottom {
+  display: flex;
+  gap: 10px;
   justify-content: center;
   flex-wrap: wrap;
-  position: relative;
-  z-index: 2;
+  margin-top: 4px;
 }
-.cta-perks span {
-  background: rgba(255,255,255,0.1);
-  padding: 8px 16px;
+.cta-perks-bottom span {
+  background: rgba(255,255,255,0.08);
+  padding: 7px 14px;
   border-radius: 100px;
-  font-size: 13px;
-  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
 }
 
 /* ============ NAV ============ */
@@ -1270,12 +1324,24 @@ h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 700; line-height: 1.25; l
       <div class="eyebrow">Бесплатный разбор</div>
       <h2>Покажем дыры вашего бизнеса <span class="accent">на ваших данных</span></h2>
       <p class="lede">Финансовый аналитик Fitbase подключит дашборды к вашей лицензии и за 30 минут покажет: сколько денег вы должны клиентам, где зависают лиды, какие тренировки убыточны и какие тренеры реально продают.</p>
-      <a href="https://fitbasespb-tech.github.io/fitbase-analytics-landing/#cta" class="cta-button">Получить разбор моего бизнеса →</a>
-      <div class="cta-perks">
-        <span>30 минут</span>
-        <span>Бесплатно</span>
-        <span>На ваших данных</span>
-        <span>Без обязательств</span>
+      <div class="cta-contacts">
+        <div class="cta-tg-grid">
+          <a href="https://t.me/Otdel_Zaboty_FitBase" target="_blank" rel="noopener" class="cta-tg-card">
+            <span class="cta-tg-label">Действующим клиентам</span>
+            <span class="cta-tg-handle">@Otdel_Zaboty_FitBase</span>
+          </a>
+          <a href="https://t.me/Fitbase_sale_bot" target="_blank" rel="noopener" class="cta-tg-card">
+            <span class="cta-tg-label">Новым клиентам</span>
+            <span class="cta-tg-handle">@Fitbase_sale_bot</span>
+          </a>
+        </div>
+        <a href="tel:+74957408449" class="cta-phone">+7 (495) 740-84-49</a>
+        <div class="cta-perks-bottom">
+          <span>30 минут</span>
+          <span>Бесплатно</span>
+          <span>На ваших данных</span>
+          <span>Без обязательств</span>
+        </div>
       </div>
     </div>
   </section>
